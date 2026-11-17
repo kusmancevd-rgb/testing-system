@@ -1,5 +1,5 @@
 async function sendLoginData() {
-    let text = await fetch('http://127.0.0.1:5000/', {
+    let text = await fetch(window.location.href, {
         method: "POST", 
         body: JSON.stringify({'login': document.querySelector('.login').value, 
             'password': document.querySelector('.password').value

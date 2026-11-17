@@ -380,3 +380,14 @@ def remove_user_from_class(student_id):
 
     conn.commit()
     conn.close()
+
+
+def update_user_profile(username, name, familia, grade):
+    conn = sqlite3.connect('db.sqlite3')
+    cursor = conn.cursor()
+
+    cursor.execute('UPDATE user SET name=?, familia=?, grade=? WHERE username=?',
+                   (name, familia, grade, username))
+
+    conn.commit()
+    conn.close()

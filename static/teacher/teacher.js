@@ -2,7 +2,7 @@ let all_tests;
 
 
 async function loadMyTests() {
-    let resp = await fetch('http://127.0.0.1:5000/teacher', {
+    let resp = await fetch(window.location.href, {
         method: "POST", 
         body: JSON.stringify({'type': 'get_my_tests'}),
         headers: {
@@ -19,7 +19,7 @@ async function loadMyTests() {
 
 
 function redirectToPage(page) {
-    window.location.href = `http://127.0.0.1:5000/${page}`;
+    window.location.href = `/${page}`;
     return;
 
 }

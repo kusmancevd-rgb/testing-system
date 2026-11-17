@@ -199,7 +199,7 @@ async function submitTest() {
   result = JSON.stringify(result);
 
   let resp = await fetch(
-    'http://127.0.0.1:5000/teacher/create_test',
+    window.location.href,
         {
             method: 'POST',
             body: result,

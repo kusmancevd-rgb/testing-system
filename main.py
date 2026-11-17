@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, redirect, url_for, flash, jsonify, send_from_directory
-from flask_login import LoginManager, UserMixin, login_user, login_required, current_user
+from flask_login import LoginManager, UserMixin, login_user, login_required, current_user, logout_user
 from datetime import datetime
 from utils import *
 
@@ -411,4 +411,44 @@ def student_test(test_id):
             return jsonify({'type': 'success', 'url': '/student'})
 
 
-app.run()
+@app.route("/profile", methods=['GET', 'POST'])
+@login_required
+def profile():
+    if request.method == 'GET':
+        return render_template('profile.html')
+
+    if request.method == 'POST':
+        req = request.get_json()
+        if req['type'] == 'save_profile':
+            data = req['data']
+
+            name = data['name']
+            familia = data['familia']
+            grade = data['grade']
+
+            role = current_user.role
+
+            if role == 'teacher':
+                if grade != '':
+                    return jsonify({'type': 'error', 'text': 'У учителя не может быть класса'})
+                grade = ''
+            if role == 'student':
+                if grade == '':
+                    grade = 1
+                if not check_if_grade_exists(grade):
+                    return jsonify({'type': 'error', 'text': 'Некорректный ID класса'})
+
+            if not name or not familia:
+                return jsonify({'type': 'error', 'text': 'Заполните все поля'})
+
+            update_user_profile(username=current_user.username, name=name, familia=familia, grade=grade)
+
+            return jsonify({'type': 'success', 'url': f'/{role}'})
+
+        if req['type'] == 'logout':
+            logout_user()
+            return jsonify({'type': 'success', 'url': '/'})
+
+
+if __name__ == "__main__":
+    app.run()

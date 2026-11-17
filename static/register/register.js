@@ -11,7 +11,7 @@ async function setRegisterData() {
     obj = JSON.stringify(obj);
 
     let resp = await fetch(
-        'http://127.0.0.1:5000/register',
+        window.location.href,
         {
             method: 'POST',
             body: obj,

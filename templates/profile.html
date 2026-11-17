@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>Редактирование профиля</p>
+    <br>
+    <input class="name_input" value="{{  current_user.name }}">
+    <br>
+    <input class="familia_input" value="{{  current_user.familia }}">
+    <br>
+    {% if current_user.role == 'student' %}
+        <input class="grade_input" value="{{ current_user.grade }}">
+    {% endif %}
+    <br>
+    <button class="save_button">Сохранить</button>
+    <br>
+    <button class="logout_button">Выйти из аккаунта</button>
+    
+    <script src="/static/profile/profile.js"></script>
+</body>
+</html>
