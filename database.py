@@ -6,8 +6,6 @@ def create_tables():
     conn = sqlite3.connect('db.sqlite3')
     cursor = conn.cursor()
 
-    conn.execute("PRAGMA foreign_keys = ON")
-
     cursor.execute('''
                    CREATE TABLE IF NOT EXISTS user
                    (
@@ -75,9 +73,9 @@ def create_tables():
 
     conn.commit()
 
-    cursor.execute("INSERT OR IGNORE INTO class (id, teacher_id, name) VALUES (1, 'admin', '---')")
     cursor.execute("INSERT OR IGNORE INTO user (username, password, role, name, familia, grade)"
                    " VALUES ('admin', 'AAAAAAAAAAAAA', 'teacher', '', '', '')")
+    cursor.execute("INSERT OR IGNORE INTO class (id, teacher_id, name) VALUES (1, 'admin', '---')")
 
     conn.commit()
     conn.close()
