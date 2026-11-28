@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from database import *
 import json
 
@@ -33,8 +35,10 @@ def load_solutions(test_id):
             'name': name,
             'score': f'{mark}/{mx_score}',
             'cheated': cheated_chance,
-            'time': time,
-            'grade': get_grade_name_by_id(student_data[5])
+            'time': f'{time} минут',
+            'grade': get_grade_name_by_id(student_data[5]),
+            'submitted_time': solution[6],
+            'grade_id': student_data[5]
         })
 
     return result
@@ -211,3 +215,53 @@ def load_classes(teacher_id):
 
     return result
 
+
+def load_solutions_created_by_teacher_of_student(student_id, teacher_id):
+    all_solutions = get_solutions_of_student(student_id)
+
+    res = []
+
+    for solution in all_solutions:
+        dct = {}
+
+        test_id = solution[1]
+        test_info = get_param_of_test(test_id)
+
+        if test_info[1] != teacher_id:  # Учитель видит только выполнение своих тестов в портфолио ученика!
+            continue
+
+        dct['id'] = test_info[0]
+        dct['name'] = test_info[3]
+        dct['score'] = calculate_mark(json.loads(solution[3]), test_id)
+        dct['max_score'] = calculate_max_ball(test_id)
+        dct['time'] = solution[6]
+
+        res.append(dct)
+
+    res.sort(key=lambda x: datetime.strptime(x['time'], '%Y-%m-%d %H:%M:%S'), reverse=True)
+
+    return res
+
+
+def load_solutions_of_student(student_id):
+    all_solutions = get_solutions_of_student(student_id)
+
+    res = []
+
+    for solution in all_solutions:
+        dct = {}
+
+        test_id = solution[1]
+        test_info = get_param_of_test(test_id)
+
+        dct['id'] = test_info[0]
+        dct['name'] = test_info[3]
+        dct['score'] = calculate_mark(json.loads(solution[3]), test_id)
+        dct['max_score'] = calculate_max_ball(test_id)
+        dct['time'] = solution[6]
+
+        res.append(dct)
+
+    res.sort(key=lambda x: datetime.strptime(x['time'], '%Y-%m-%d %H:%M:%S'), reverse=True)
+
+    return res

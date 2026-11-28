@@ -43,7 +43,7 @@ async function loadClasses() {
                         </tr>`
             for (let student of students) {
                 table += `<tr>
-                            <td>${student['id']}</td>
+                            <td><a href='/teacher/student_stats/${student['id']}'>${student['id']}</a></td>
                             <td>${student['name']}</td>
                             <td>${student['familia']}</td>
                             <td>

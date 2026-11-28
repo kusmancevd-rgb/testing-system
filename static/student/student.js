@@ -1,3 +1,6 @@
+let all_assignments = [];
+
+
 async function handleInput(event) {
     event.preventDefault()
 
@@ -69,13 +72,16 @@ async function loadClassAssingments() {
 
     if (resp['type'] == 'success') {
         let assignments = resp['assignments'];
-
+        
+        all_assignments = assignments;
         renderAssignments(assignments);
     }
 }
 
 
 function renderAssignments(assignments) {
+    document.querySelector('.assignments').innerHTML = '';
+
     let result = '';
     if (assignments.length == 0) {
         result = 'Вам пока не задали тестов'
@@ -95,5 +101,17 @@ function renderAssignments(assignments) {
 }
 
 
+function changeOrder(order) {
+    if (order == 'oldest') {
+        renderAssignments(all_assignments);
+    }
+    if (order == 'newest') {
+        let reversed_assignments = all_assignments.toReversed();
+        renderAssignments(reversed_assignments);
+    }
+    return;
+}
+
 document.querySelector('.input_test').addEventListener('submit', (event) => handleInput(event))
 loadClassAssingments();
+document.querySelector('.order_select').addEventListener('change', (event) => changeOrder(event.target.value));

@@ -6,6 +6,8 @@ def create_tables():
     conn = sqlite3.connect('db.sqlite3')
     cursor = conn.cursor()
 
+    cursor.execute('PRAGMA foreign_keys = ON')
+
     cursor.execute('''
                    CREATE TABLE IF NOT EXISTS user
                    (
@@ -39,7 +41,8 @@ def create_tables():
                        student_id     TEXT REFERENCES user (username),
                        solution       TEXT,
                        time           INTEGER,
-                       cheated_chance REAL
+                       cheated_chance REAL,
+                       submitted_time TEXT
                    )
                    ''')
 
@@ -74,7 +77,7 @@ def create_tables():
     conn.commit()
 
     cursor.execute("INSERT OR IGNORE INTO user (username, password, role, name, familia, grade)"
-                   " VALUES ('admin', 'AAAAAAAAAAAAA', 'teacher', '', '', '')")
+                   " VALUES ('admin', 'AAAAAAAAAAAAA', 'teacher', '', '', null)")
     cursor.execute("INSERT OR IGNORE INTO class (id, teacher_id, name) VALUES (1, 'admin', '---')")
 
     conn.commit()
@@ -217,13 +220,13 @@ def get_start_time(student_id, test_id):
     return res[3]
 
 
-def add_solution_to_db(student_id, test_id, solution, time, cheated_chance):
+def add_solution_to_db(student_id, test_id, solution, time, cheated_chance, submitted_time):
     conn = sqlite3.connect('db.sqlite3')
     cursor = conn.cursor()
 
-    cursor.execute('INSERT INTO test_solved_by_student (student_id, test_id, solution, time, cheated_chance)'
-                   'VALUES (?, ?, ?, ?, ?)',
-                   (student_id, test_id, solution, time, cheated_chance))
+    cursor.execute('INSERT INTO test_solved_by_student (student_id, test_id, solution, time, cheated_chance, submitted_time)'
+                   'VALUES (?, ?, ?, ?, ?, ?)',
+                   (student_id, test_id, solution, time, cheated_chance, submitted_time))
 
     conn.commit()
     conn.close()
@@ -389,3 +392,14 @@ def update_user_profile(username, name, familia, grade):
 
     conn.commit()
     conn.close()
+
+
+def get_solutions_of_student(student_id):
+    conn = sqlite3.connect('db.sqlite3')
+    cursor = conn.cursor()
+
+    res = cursor.execute('SELECT * FROM test_solved_by_student WHERE student_id=?', (student_id, )).fetchall()
+
+    conn.close()
+
+    return res

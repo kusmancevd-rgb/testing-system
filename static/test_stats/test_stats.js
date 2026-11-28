@@ -42,6 +42,7 @@ function renderSolutions(solutions) {
                         <th>Балл</th>
                         <th>Списано</th>
                         <th>Время выполнения</th>
+                        <th>Сдана</th>
                     </tr>`;
         
         
@@ -52,6 +53,7 @@ function renderSolutions(solutions) {
                         <td>${solution['score']}</td>
                         <td>${solution['cheated']}</td>
                         <td>${solution['time']}</td>
+                        <td>${solution['submitted_time']}</td>
                     </tr>`;
         }
         
@@ -63,14 +65,14 @@ function renderSolutions(solutions) {
 }
 
 
-function onGradeChange(grade) {
+function onGradeChange(grade_id) {
     let result = [];
 
-    if (grade == 'all') {
+    if (grade_id == 'all') {
         result = all_solutions;
     } else {
         for (let solution of all_solutions) {
-            if (solution['grade'] == grade) {
+            if (solution['grade_id'] == grade_id) {
                 result.push(solution);
             }
         }
@@ -85,10 +87,20 @@ function insertGrades() {
 
     for (let solution of all_solutions) {
         let grade = solution['grade']
+        let grade_id = solution['grade_id']
         if (!added_grades.includes(grade)) {
             added_grades.push(grade);
+
+            let grade_id_insertion = '';
+
+            if (grade_id == 1) {
+                grade_id_insertion = ''
+            } else {
+                grade_id_insertion = ` (id=${grade_id})`
+            }
+
             selector.insertAdjacentHTML('beforeend',
-                `<option value="${grade}">${grade}</option>`
+                `<option value="${grade_id}">${grade}${grade_id_insertion}</option>`
             );
         }
     }

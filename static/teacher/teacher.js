@@ -33,7 +33,7 @@ function renderTest(resp) {
 
         s += `<a href='/teacher/test_stats/${test['id']}'>
                 <div>
-                    ${test['name']}
+                    ${test['name']}, id=${test['id']}
                     <br>
                     ${test['description']}
                     <br>

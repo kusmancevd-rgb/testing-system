@@ -137,6 +137,10 @@ def register_page():
                 grade = 1
             elif not check_if_grade_exists(grade):
                 return jsonify({'type': 'IncorData', 'html': "Класса с таким ID не существует"})
+        if role == 'teacher' and grade:
+            return jsonify({'type': 'IncorData', 'html': "У учителя не может быть класса"})
+        if role == 'teacher':
+            grade = None
 
         insert_user(username, password, role, name, familia, grade)
         user = load_user(username)
@@ -257,7 +261,9 @@ def solution(solution_id):
                                test_id=solution_info[1],
                                cheated_chance=solution_info[5],
                                time=solution_info[4],
-                               mark=calculate_mark_of_solution_by_id(solution_id))
+                               mark=calculate_mark_of_solution_by_id(solution_id),
+                               submitted_time=solution_info[6]
+        )
 
     if request.method == 'POST':
         req = request.get_json()
@@ -406,7 +412,8 @@ def student_test(test_id):
             if time_for_solving > max_time + 1:
                 cheated_chance = 1
 
-            add_solution_to_db(current_user.username, test_id, json.dumps(req['test']), f'{time_for_solving} мин', cheated_chance)
+            add_solution_to_db(current_user.username, test_id, json.dumps(req['test']),
+                               time_for_solving, cheated_chance, time_now.strftime('%Y-%m-%d %H:%M:%S'))
 
             return jsonify({'type': 'success', 'url': '/student'})
 
@@ -448,6 +455,49 @@ def profile():
         if req['type'] == 'logout':
             logout_user()
             return jsonify({'type': 'success', 'url': '/'})
+
+
+@app.route('/teacher/student_stats/<student_id>', methods=['GET', 'POST'])
+@login_required
+def student_stats(student_id):
+    if not get_user(student_id):
+        return "No such student"
+    if get_user(student_id)[2] != 'student':
+        return "No such student"
+    if current_user.role != 'teacher':
+        return "No permission"
+
+    if request.method == 'GET':
+        student_info = get_user(student_id)
+
+        return render_template('student_stats.html',
+                               name=f"{current_user.familia.capitalize()} {current_user.name[0].upper()}",
+                               student_name=f"{student_info[3]} {student_info[4]}")
+
+    if request.method == 'POST':
+        req = request.get_json()
+
+        if req['type'] == 'load_test_info':
+            return jsonify({'type': 'success',
+                            'data': load_solutions_created_by_teacher_of_student(student_id, current_user.username)})
+
+
+@app.route('/student/my_stats', methods=['GET', 'POST'])
+@login_required
+def my_stats():
+    if current_user.role != 'student':
+        return "No permission"
+
+    if request.method == 'GET':
+        return render_template('my_stats.html',
+                               name=f"{current_user.familia.capitalize()} {current_user.name[0].upper()}")
+
+    if request.method == 'POST':
+        req = request.get_json()
+
+        if req['type'] == 'load_test_info':
+            return jsonify({'type': 'success',
+                            'data': load_solutions_of_student(current_user.username)})
 
 
 if __name__ == "__main__":
