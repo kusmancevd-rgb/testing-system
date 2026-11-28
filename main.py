@@ -68,7 +68,7 @@ def login_page():
                 return redirect(url_for('student_page'))
 
         if not current_user.is_authenticated:
-            return render_template('login.html')
+            return render_template('account/login.html')
 
     if request.method == 'POST':
         if current_user.is_authenticated:
@@ -106,7 +106,7 @@ def register_page():
                 return redirect(url_for('student_page'))
 
         if not current_user.is_authenticated:
-            return render_template('register.html')
+            return render_template('account/register.html')
 
     if request.method == 'POST':
         if current_user.is_authenticated:
@@ -160,7 +160,7 @@ def teacher_page():
         return "No permission"
 
     if request.method == 'GET':
-        return render_template('teacher.html', name=f"{current_user.familia.capitalize()} {current_user.name[0].upper()}")
+        return render_template('teacher/teacher.html', name=f"{current_user.familia.capitalize()} {current_user.name[0].upper()}")
 
     if request.method == 'POST':
         req = request.get_json()
@@ -190,7 +190,7 @@ def test_creation_page():
         return "No permission"
 
     if request.method == 'GET':
-        return render_template('test_creation.html', name=f"{current_user.familia.capitalize()} {current_user.name[0].upper()}")
+        return render_template('teacher/test_creation.html', name=f"{current_user.familia.capitalize()} {current_user.name[0].upper()}")
 
     if request.method == 'POST':
         req = request.get_json()
@@ -214,7 +214,7 @@ def test_stats(test_id):
     if request.method == 'GET':
         test_info = get_param_of_test(test_id)
         test_name = test_info[3]
-        return render_template('test_stats.html',
+        return render_template('teacher/test_stats.html',
                                name=f"{current_user.familia.capitalize()} {current_user.name[0].upper()}",
                                test_id=test_info[0],
                                test_name=test_name)
@@ -254,7 +254,7 @@ def solution(solution_id):
         test_info = get_param_of_test(get_info_of_solution(solution_id)[1])
         test_name = test_info[3]
         solution_info = get_info_of_solution(solution_id)
-        return render_template('solution.html',
+        return render_template('teacher/solution.html',
                                name=f"{current_user.familia.capitalize()} {current_user.name[0].upper()}",
                                test_name=test_name,
                                student_name=get_user(solution_info[2])[3] + " " + get_user(solution_info[2])[4],
@@ -289,7 +289,7 @@ def teacher_test(test_id):
         description = test_info[4]
         time = test_info[5]
 
-        return render_template('test_for_teacher.html',
+        return render_template('teacher/test_for_teacher.html',
                                name=f"{current_user.familia.capitalize()} {current_user.name[0].upper()}",
                                test_name=name,
                                test_description=description,
@@ -308,7 +308,7 @@ def teacher_test(test_id):
 @login_required
 def my_classes():
     if request.method == 'GET':
-        return render_template('my_classes.html',
+        return render_template('teacher/my_classes.html',
                                name=f"{current_user.familia.capitalize()} {current_user.name[0].upper()}")
 
     if request.method == 'POST':
@@ -347,7 +347,7 @@ def student_page():
         return "No permission"
 
     if request.method == 'GET':
-        return render_template('student.html',
+        return render_template('student/student.html',
                                name=f"{current_user.familia.capitalize()} {current_user.name[0].upper()}")
 
     if request.method == 'POST':
@@ -384,7 +384,7 @@ def student_test(test_id):
             return 'Error'
 
         add_test_to_started(current_user.username, test_id, datetime.now())
-        return render_template('test_for_student.html',
+        return render_template('student/test_for_student.html',
                                name=f"{current_user.familia.capitalize()} {current_user.name[0].upper()}",
                                test_name=get_param_of_test(test_id)[3],
                                test_description=get_param_of_test(test_id)[4])
@@ -422,7 +422,7 @@ def student_test(test_id):
 @login_required
 def profile():
     if request.method == 'GET':
-        return render_template('profile.html')
+        return render_template('account/profile.html')
 
     if request.method == 'POST':
         req = request.get_json()
@@ -470,7 +470,7 @@ def student_stats(student_id):
     if request.method == 'GET':
         student_info = get_user(student_id)
 
-        return render_template('student_stats.html',
+        return render_template('teacher/student_stats.html',
                                name=f"{current_user.familia.capitalize()} {current_user.name[0].upper()}",
                                student_name=f"{student_info[3]} {student_info[4]}")
 
@@ -489,7 +489,7 @@ def my_stats():
         return "No permission"
 
     if request.method == 'GET':
-        return render_template('my_stats.html',
+        return render_template('student/my_stats.html',
                                name=f"{current_user.familia.capitalize()} {current_user.name[0].upper()}")
 
     if request.method == 'POST':

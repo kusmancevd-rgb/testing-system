@@ -24,16 +24,16 @@ function addQuestion() {
       <input class="question" id="question-${id}" value="${id}">
       <label for="addimage-${id}" id="label-${id}">Выберите файл</label>
       <input type="file" id="addimage-${id}" class="addimage" accept="image/*">
-      <button class="delquestion" id="delquestion-${id}"><img src='/static/test_creation/trashbin.png'"></button>
+      <button class="delquestion" id="delquestion-${id}"><img src='/static/teacher/test_creation/trashbin.png'"></button>
       <input class="max_score" id="max_score-${id}" value="1">
       <br>
       <input type="checkbox" id="check-${id}-1" class="answercheck">
       <input class="answer" id="answer-${id}-1" value="${id}-1">
-      <button class="delanswer" id="delanswer-${id}-1"><img src="/static/test_creation/trashbin.png"></button>
+      <button class="delanswer" id="delanswer-${id}-1"><img src="/static/teacher/test_creation/trashbin.png"></button>
       <br>
       <input type="checkbox" id="check-${id}-2" class="answercheck">
       <input class="answer" id="answer-${id}-2" value="${id}-2">
-      <button class="delanswer" id="delanswer-${id}-2"><img src="/static/test_creation/trashbin.png"></button>
+      <button class="delanswer" id="delanswer-${id}-2"><img src="/static/teacher/test_creation/trashbin.png"></button>
       <br>
       <button class="addanswer" id="addanswer-${id}">Добавить ответ</button>
     </div>

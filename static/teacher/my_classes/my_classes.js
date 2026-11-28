@@ -29,7 +29,7 @@ async function loadClasses() {
         for (let classs of classes) {
             let s = `<div class="classs">
                     <p>${classs['class_name']}</p>
-                    <img src='/static/my_classes/trashbin.png' onclick="removeClass(this, ${classs['class_id']})" width=10>
+                    <img src='/static/teacher/my_classes/trashbin.png' onclick="removeClass(this, ${classs['class_id']})" width=10>
                     <p>айди ${classs['class_id']}</p>`;
             
             let students = classs['students']
@@ -47,7 +47,7 @@ async function loadClasses() {
                             <td>${student['name']}</td>
                             <td>${student['familia']}</td>
                             <td>
-                                <img src='/static/my_classes/trashbin.png' onclick="removeStudent(this, '${student['id']}', ${classs['class_id']})" width=10>
+                                <img src='/static/teacher/my_classes/trashbin.png' onclick="removeStudent(this, '${student['id']}', ${classs['class_id']})" width=10>
                             </td>
                         </tr>`
             }

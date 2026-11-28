@@ -8,9 +8,8 @@
 <body>
     <a class="name" href="/profile">{{ name }}</a>
     <br>
-    <p class="greeting">Здравствуйте, {{ name }}</p>
 
-    <p>Статистика ученика {{ student_name }}</p>
+    <p>Ваша статистика</p>
     
     <div class="tests">
 
@@ -21,8 +20,9 @@
         <canvas id="graph"></canvas>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
-    <script src="/static/student_stats/student_stats.js"></script>
+    <script src="/static/libs/chart.js"></script>
+    <script src="/static/libs/chartjs-adapter-date-fns.bundle.min.js"></script>
+
+    <script src="/static/student/my_stats/my_stats.js"></script>
 </body>
 </html>
