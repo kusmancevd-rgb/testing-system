@@ -117,11 +117,51 @@ async function decreaseTimer() {
 
     if (time_left == 0) {
         clearInterval(timerId);
-        sendTest();
+        await sendTest();
     }
 
 }
 
+
+async function onVkladkaChange() {
+    if (document.hidden) {
+        cheated_chance = 1;
+        await sendTest();
+    }
+}
+
+
+async function checkMobile() {
+    let user_agent = navigator.userAgent;
+
+    let is_mobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(user_agent) && navigator.maxTouchPoints > 0 && window.innerWidth < 768
+
+    if (!is_mobile) {
+        cheated_chance = 1;
+        await sendTest();
+    }
+}
+
+
+async function checkDevtoolsOpened() {
+    let widthDiff = window.outerWidth - window.innerWidth;
+    let heightDiff = window.outerHeight - window.innerHeight;
+
+    if (widthDiff > 160 || heightDiff > 160) {
+        cheated_chance = 1;
+        clearInterval(timerForDevtools);
+        await sendTest();
+    }
+
+}
+
+
 loadQuestions();
 document.querySelector('.submittest').addEventListener('click', sendTest);
 let timerId = setInterval(decreaseTimer, 1000);
+
+document.addEventListener('visibilitychange', onVkladkaChange)
+
+await checkMobile();
+
+let timerForDevtools = setInterval(checkDevtoolsOpened, 500);

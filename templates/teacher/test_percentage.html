@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <a class="name" href="/profile">{{ name }}</a>
+    <br>
+    <span class="test_name">{{ "Тест " }}
+    <a href="/teacher/test/{{ test_id }}"> {{ test_name }}
+    </a>
+    </span>
+
+    <br>
+    <select class="grade">
+    </select>
+    <div class="percantage">
+        <canvas id="graph"></canvas>
+    </div>
+
+    <script src="/static/libs/chart.js"></script>
+    <script src="/static/teacher/test_percentage/test_percentage.js"></script>
+</body>
+</html>

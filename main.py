@@ -221,6 +221,7 @@ def test_stats(test_id):
 
     if request.method == 'POST':
         req = request.get_json()
+
         if req['type'] == 'load_solutions':
             solutions = load_solutions(test_id)
             return jsonify({'type': 'success', 'solutions': solutions})
@@ -238,6 +239,36 @@ def test_stats(test_id):
             add_testAssignmentToClass_to_db(test_id, class_id)
 
             return jsonify({'type': 'success'})
+
+        if req['type'] == 'load_percentage_of_completion':
+            return jsonify({'type': "success",
+                            'data': load_test_percentage_of_completion(test_id)})
+
+
+@app.route('/teacher/test_percentage/<test_id>', methods=['GET', 'POST'])
+@login_required
+def test_percentage(test_id):
+    if not get_param_of_test(test_id):
+        return "No such test"
+    if current_user.role != 'teacher':
+        return "No permission"
+    if get_creator_of_test(test_id) != current_user.username:
+        return "No permission"
+
+    if request.method == 'GET':
+        test_info = get_param_of_test(test_id)
+        test_name = test_info[3]
+        return render_template('teacher/test_percentage.html',
+                               name=f"{current_user.familia.capitalize()} {current_user.name[0].upper()}",
+                               test_id=test_info[0],
+                               test_name=test_name)
+
+    if request.method == 'POST':
+        req = request.get_json()
+
+        if req['type'] == 'load_percentage':
+            return jsonify({'type': "success",
+                            'data': load_test_percentage_of_completion(test_id)})
 
 
 @app.route('/teacher/solution/<solution_id>', methods=['GET', 'POST'])

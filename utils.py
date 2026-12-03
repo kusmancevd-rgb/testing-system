@@ -265,3 +265,60 @@ def load_solutions_of_student(student_id):
     res.sort(key=lambda x: datetime.strptime(x['time'], '%Y-%m-%d %H:%M:%S'), reverse=True)
 
     return res
+
+
+def load_test_percentage_of_completion_of_class(test_id, class_id=None):
+    solutions = get_test_solutions_of_class(test_id, class_id)
+
+    all_questions = json.loads(get_param_of_test(test_id)[5])
+    keys_for_questions = list(all_questions.keys())
+
+    dct = {key[9:]: 0 for key in keys_for_questions}
+
+    if len(solutions) == 0:
+        return {}
+
+    for question in keys_for_questions:
+        for solution in solutions:
+            student_answer = json.loads(solution[3])[question]
+
+            answers = all_questions[question]['answers']
+            all_answers = []
+            correct_answers = []
+            incorrect_answers = []
+
+            for answer_key, answer_value in answers.items():
+                answer_id = answer_key[7:]
+                is_correct = answer_value['is_correct']
+
+                if is_correct:
+                    correct_answers.append(int(answer_id))
+                else:
+                    incorrect_answers.append(int(answer_id))
+
+                all_answers.append(int(answer_id))
+
+            correctness = calculate_corectness(all_answers, incorrect_answers, correct_answers, student_answer)
+
+            if correctness == 1:
+                dct[question[9:]] += correctness
+
+        dct[question[9:]] /= len(solutions)
+
+    return dct
+
+
+def load_test_percentage_of_completion(test_id):
+    result = {}
+
+    distinct_classes = get_distinct_classes_of_solution(test_id)
+
+    for grade in distinct_classes:
+        grade = grade[0]
+
+        result[grade] = {
+            'class_name': get_grade_name_by_id(grade),
+            'class_data': load_test_percentage_of_completion_of_class(test_id, grade)
+        }
+
+    return result

@@ -403,3 +403,31 @@ def get_solutions_of_student(student_id):
     conn.close()
 
     return res
+
+
+def get_test_solutions_of_class(test_id, class_id):
+    conn = sqlite3.connect('db.sqlite3')
+    cursor = conn.cursor()
+
+    res = cursor.execute(
+                         'SELECT * from test_solved_by_student '
+                         'WHERE test_id=? and student_id in ('
+                         'SELECT username from user WHERE grade=?)',
+        (test_id, class_id)).fetchall()
+
+    conn.close()
+
+    return res
+
+
+def get_distinct_classes_of_solution(test_id):
+    conn = sqlite3.connect('db.sqlite3')
+    cursor = conn.cursor()
+
+    res = cursor.execute('SELECT DISTINCT grade FROM user WHERE username in ('
+                         'SELECT student_id FROM test_solved_by_student WHERE test_id=?)',
+                         (test_id, )).fetchall()
+
+    conn.close()
+
+    return res
