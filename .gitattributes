@@ -1,1 +1,2 @@
 static/libs/* linguist-vendored
+*.css linguist-vendored
