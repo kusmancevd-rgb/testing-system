@@ -74,6 +74,14 @@ def create_tables():
                    )
                    ''')
 
+    cursor.execute('''
+                   CREATE TABLE IF NOT EXISTS class_co_teacher
+                   (
+                       class_id   INTEGER REFERENCES class (id),
+                       teacher_id TEXT REFERENCES user (username)
+                   )
+                   ''')
+
     conn.commit()
 
     cursor.execute("INSERT OR IGNORE INTO user (username, password, role, name, familia, grade)"
@@ -256,12 +264,15 @@ def class_already_exists_for_teacher(teacher_id, class_name):
 
 def add_class_to_db(teacher_id, class_name):
     conn = sqlite3.connect('db.sqlite3')
-    cursor = conn.cursor()
 
-    cursor.execute('INSERT INTO class (teacher_id, name) VALUES (?, ?)', (teacher_id, class_name))
-
+    cur = conn.cursor()
+    cur.execute(
+        'INSERT INTO class (teacher_id, name) VALUES (?, ?) RETURNING id',
+        (teacher_id, class_name)
+    )
+    rows = cur.fetchall()
     conn.commit()
-    conn.close()
+    return rows[0][0]
 
 
 def get_id_of_class(teacher_id, name):
@@ -430,4 +441,43 @@ def get_distinct_classes_of_solution(test_id):
 
     conn.close()
 
+    return res
+
+
+def check_if_teacher_is_co_teacher_of_class(class_id, co_teacher_id):
+    conn = sqlite3.connect('db.sqlite3')
+    cursor = conn.cursor()
+
+    res = cursor.execute(
+        'SELECT * FROM class_co_teacher WHERE class_id=? AND teacher_id=?',
+        (class_id, co_teacher_id)
+    ).fetchall()
+
+    conn.close()
+
+    return len(res) > 0
+
+
+def add_co_teacher(class_id, co_teacher_id):
+    conn = sqlite3.connect('db.sqlite3')
+    cursor = conn.cursor()
+
+    cursor.execute(
+        'INSERT INTO class_co_teacher (class_id, teacher_id) VALUES (?, ?)',
+        (class_id, co_teacher_id)
+    )
+
+    conn.commit()
+    conn.close()
+
+
+def get_classes_where_username_is_co_teacher(teacher_id):
+    conn = sqlite3.connect('db.sqlite3')
+    curcor = conn.cursor()
+
+    res = curcor.execute('SELECT * FROM class WHERE id in '
+                         '(SELECT class_id from class_co_teacher WHERE teacher_id=?)',
+                         (teacher_id, )).fetchall()
+
+    conn.close()
     return res

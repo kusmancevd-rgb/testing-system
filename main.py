@@ -178,6 +178,7 @@ def teacher_page():
                 return jsonify({'type': 'incorData', 'error_message': 'Такой класс уже существует'})
 
             add_class_to_db(current_user.username, class_name)
+
             class_id = get_id_of_class(current_user.username, class_name)
 
             return jsonify({'type': 'success', 'class_id': class_id})
@@ -233,7 +234,8 @@ def test_stats(test_id):
                 return jsonify({'type': 'incorData', 'error_message': 'Этого класса не существует'})
             if check_if_assignment_exists(test_id, class_id):
                 return jsonify({'type': 'incorData', 'error_message': 'Вы уже назначили этот тест этому классу'})
-            if get_creator_of_class(class_id) != current_user.username:
+            if (not check_if_teacher_is_co_teacher_of_class(class_id, current_user.username) or
+                    get_creator_of_class(class_id) != current_user.username):
                 return jsonify({'type': 'incorData', 'error_message': 'У вас нет доступа к этому классу'})
 
             add_testAssignmentToClass_to_db(test_id, class_id)
@@ -338,6 +340,10 @@ def teacher_test(test_id):
 @app.route('/teacher/my_classes', methods=['GET', 'POST'])
 @login_required
 def my_classes():
+    # TODO: Мои классы где я соучитель
+    if current_user.role != 'teacher':
+        return "No permission"
+
     if request.method == 'GET':
         return render_template('teacher/my_classes.html',
                                name=f"{current_user.familia.capitalize()} {current_user.name[0].upper()}")
@@ -369,6 +375,27 @@ def my_classes():
                 return jsonify({'type': 'success'})
 
             return jsonify({'type': 'error'})
+
+        if req['type'] == 'add_co_teacher':
+            co_teacher_id = req['co_teacher_id']
+            class_id = req['class_id']
+            teacher_id = current_user.username
+
+            if get_creator_of_class(class_id) != teacher_id:
+                return jsonify({'type': 'error', 'error_message': 'У вас нет доступа к этому классу'})
+            if check_if_teacher_is_co_teacher_of_class(class_id, co_teacher_id):
+                return jsonify({'type': 'error', 'error_message': 'Этот учитель - уже со-учитель'})
+            if not get_user(co_teacher_id):
+                return jsonify({'type': 'error', 'error_message': 'Такого учителя не существует'})
+            if load_user(co_teacher_id).role != 'teacher':
+                return jsonify({'type': 'error', 'error_message': 'Такого учителя не существует'})
+
+            add_co_teacher(class_id, co_teacher_id)
+            return jsonify({'type': 'success'})
+
+        if req['type'] == 'load_classes_where_coteacher':
+            return jsonify({'type': 'success',
+                            'classes': load_classes_where_teacher_is_co_teacher(current_user.username)})
 
 
 @app.route('/student', methods=['GET', 'POST'])
@@ -428,7 +455,8 @@ def student_test(test_id):
 
         if req['type'] == 'get_test_info':
             return jsonify({'type': 'success', 'test': get_param_of_test(test_id)[5], 'max_time': get_param_of_test(test_id)[6]})
-
+        # TODO: Отправлять без графы "Корректность"
+        # TODO: Фиксить полностью!
         if req['type'] == 'send_test':
             time_now = datetime.now()
 
