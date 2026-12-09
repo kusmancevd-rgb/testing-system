@@ -38,6 +38,7 @@ function renderSolutions(solutions) {
         result = `<table class='table'>
                     <tr>
                         <th>Класс</th>
+                        <th>Username</th>
                         <th>Имя</th>
                         <th>Балл</th>
                         <th>Списано</th>
@@ -49,6 +50,7 @@ function renderSolutions(solutions) {
         for (let solution of solutions) {
             result += `<tr>
                         <td>${solution['grade']}</td>
+                        <td>${solution['student_id']}</td>
                         <td><a href="/teacher/solution/${solution['id']}">${solution['name']}</a></td>
                         <td>${solution['score']}</td>
                         <td>${solution['cheated']}</td>

@@ -162,6 +162,6 @@ let timerId = setInterval(decreaseTimer, 1000);
 
 document.addEventListener('visibilitychange', onVkladkaChange)
 
-await checkMobile();
+checkMobile();
 
 let timerForDevtools = setInterval(checkDevtoolsOpened, 500);

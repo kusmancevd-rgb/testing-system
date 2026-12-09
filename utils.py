@@ -38,7 +38,8 @@ def load_solutions(test_id):
             'time': f'{time} минут',
             'grade': get_grade_name_by_id(student_data[5]),
             'submitted_time': solution[6],
-            'grade_id': student_data[5]
+            'grade_id': student_data[5],
+            'student_id': student_id
         })
 
     return result

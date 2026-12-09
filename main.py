@@ -234,7 +234,7 @@ def test_stats(test_id):
                 return jsonify({'type': 'incorData', 'error_message': 'Этого класса не существует'})
             if check_if_assignment_exists(test_id, class_id):
                 return jsonify({'type': 'incorData', 'error_message': 'Вы уже назначили этот тест этому классу'})
-            if (not check_if_teacher_is_co_teacher_of_class(class_id, current_user.username) or
+            if (not check_if_teacher_is_co_teacher_of_class(class_id, current_user.username) and
                     get_creator_of_class(class_id) != current_user.username):
                 return jsonify({'type': 'incorData', 'error_message': 'У вас нет доступа к этому классу'})
 
@@ -295,7 +295,8 @@ def solution(solution_id):
                                cheated_chance=solution_info[5],
                                time=solution_info[4],
                                mark=calculate_mark_of_solution_by_id(solution_id),
-                               submitted_time=solution_info[6]
+                               submitted_time=solution_info[6],
+                               student_id=get_user(solution_info[2])[0]
         )
 
     if request.method == 'POST':

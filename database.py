@@ -379,6 +379,7 @@ def delete_class(class_id):
     cursor.execute('DELETE FROM class WHERE id=?', (class_id,))
     cursor.execute('DELETE FROM class_assignment WHERE class_id=?', (class_id, ))
     cursor.execute('UPDATE user SET grade=1 WHERE grade=?', (class_id, ))
+    cursor.execute('DELETE FROM class_co_teacher WHERE class_id=?', (class_id, ))
 
     conn.commit()
     conn.close()

@@ -21,8 +21,11 @@ async function loadPercentageData() {
     }
 
     all_percentages = resp['data'];
-
-    insertGradeData();
+    if (Object.keys(all_percentages).length) {
+        insertGradeData();
+    } else {
+        document.querySelector('.grade').remove();
+    }
 }
 
 
@@ -129,5 +132,17 @@ function renderChart(class_data) {
 }
 
 
-loadPercentageData();
-document.querySelector('.grade').addEventListener('change', (event) => onGradeChange(event.target.value));
+async function initPercentages() {
+    await loadPercentageData();
+
+    if (!Object.keys(all_percentages).length) {
+        document.querySelector('.percantage').innerHTML = "<p>У этого теста пока нету решений</p>"
+    }
+    else {
+        onGradeChange(Object.keys(all_percentages)[0])
+        document.querySelector('.grade').addEventListener('change', (event) => onGradeChange(event.target.value));
+    }
+}
+
+
+initPercentages();

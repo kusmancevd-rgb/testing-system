@@ -9,6 +9,11 @@
 <body>
     <a class="name" href="/profile">{{ name }}</a>
     <br>
+    <span>
+        <a href="/teacher/test_stats/{{ test_id }}">Список решений</a>
+        <a href="/teacher/test_percentage/{{ test_id }}">Процент Корректности заданий каждого класса</a>
+    </span>
+    <br>
     <span class="test_name">{{ "Тест " }}
     <a href="/teacher/test/{{ test_id }}"> {{ test_name }}
     </a>

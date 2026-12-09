@@ -21,19 +21,24 @@ async function loadMyClasses() {
         return;
     }
 
-    let classes = resp['classes']
+    all_my_classes = resp['classes'];
+}
 
-    let result = '';
+
+function renderMyClasses() {
+    let classes = all_my_classes;
+
+    let result = '<p>Мои классы</p>';
 
     if (classes.length == 0) {
-        result = 'У вас пока нет созданный классов';
+        result = '<p>У вас пока нет созданный классов</p>';
     }
     else {
 
         for (let classs of classes) {
             let s = `<div class="classs">
                     <p>${classs['class_name']}</p>
-                    <img src='/static/teacher/my_classes/trashbin.png' onclick="removeClass(this, ${classs['class_id']})" width=10>
+                    <img src='/static/teacher/my_classes/trashbin.png' onclick="removeClass(${classs['class_id']})" width=10>
                     <p>айди ${classs['class_id']}</p>
                     <input type="text" id="form-${classs['class_id']}"
                         onkeydown="if(event.key === 'Enter') { addCoTeacher(this.value, ${classs['class_id']}) }">`;
@@ -48,18 +53,24 @@ async function loadMyClasses() {
                             <th>Familia</th>
                             <th></th>
                         </tr>`
+            
+            
             for (let student of students) {
                 table += `<tr>
                             <td><a href='/teacher/student_stats/${student['id']}'>${student['id']}</a></td>
                             <td>${student['name']}</td>
                             <td>${student['familia']}</td>
                             <td>
-                                <img src='/static/teacher/my_classes/trashbin.png' onclick="removeStudent(this, '${student['id']}', ${classs['class_id']})" width=10>
+                                <img src='/static/teacher/my_classes/trashbin.png' onclick="removeStudent('${student['id']}', ${classs['class_id']})" width=10>
                             </td>
                         </tr>`
             }
             
             table += '</table>';
+
+            if (students.length == 0) {
+                table = '<p>В этом классек пока нет учеников</p>'
+            }
 
             s += table + '</div>';
 
@@ -67,11 +78,10 @@ async function loadMyClasses() {
         }
     }
 
-    all_my_classes = result;
+    document.querySelector('.my_classes').innerHTML = result;
 }
 
-
-async function removeStudent(element, student_id, class_id) {
+async function removeStudent(student_id, class_id) {
     let resp = await fetch(
         window.location.href,
         {
@@ -95,11 +105,25 @@ async function removeStudent(element, student_id, class_id) {
         return;
     }
 
-    element.closest('tr').remove();
+    for (let classs_num in all_my_classes) {
+        let classs = all_my_classes[classs_num];
+        if (classs['class_id'] == class_id) {
+            let students = classs['students'];
+            for (let student_num in students) {
+                let student = students[student_num];
+                if (student['id'] == student_id) {
+                    all_my_classes[classs_num]['students'].splice(student_num, 1);
+                    break;
+                }
+            }
+        } 
+    }
+
+    renderMyClasses();
 }
 
 
-async function removeClass(element, class_id) {
+async function removeClass(class_id) {
     let resp = await fetch(
         window.location.href,
         {
@@ -122,7 +146,15 @@ async function removeClass(element, class_id) {
         return;
     }
 
-    element.closest('div').remove();
+    for (let classs_num in all_my_classes) {
+        let classs = all_my_classes[classs_num];
+        if (classs['class_id'] == class_id) {
+            all_my_classes.splice(classs_num, 1);
+            break;
+        } 
+    }
+
+    renderMyClasses();
 }
 
 
@@ -182,12 +214,17 @@ async function loadCoClasses() {
         return;
     }
 
-    let classes = resp['classes']
+    all_co_classes = resp['classes'];
+}
 
-    let result = '';
+
+function renderCoClasses() {
+    let classes = all_co_classes;
+
+    let result = '<p>Классы, где я - соучитель</p>';
 
     if (classes.length == 0) {
-        result = 'Вы пока нигде не состоите в соучителях';
+        result = '<p>Вы пока нигде не состоите в соучителях</p>';
     }
     else {
 
@@ -215,31 +252,40 @@ async function loadCoClasses() {
             
             table += '</table>';
 
+            if (students.length == 0) {
+                table = '<p>В этом классек пока нет учеников</p>'
+            }
+
+
             s += table + '</div>';
 
             result += s
         }
     }
 
-    all_co_classes = result;
+    document.querySelector('.co_classes').innerHTML = result;
 }
 
 
 function changeToMy(event) {
-    event.preventDefault();
+    if (event) {
+        event.preventDefault();
+    }
 
     document.querySelector('.co_classes').innerHTML = '';
 
-    document.querySelector('.my_classes').innerHTML = '<p>Ваши классы</p>' + all_my_classes;
+    renderMyClasses();
 }
 
 
 function changeToCo(event) {
-    event.preventDefault();
+    if (event) {
+        event.preventDefault();
+    }
 
     document.querySelector('.my_classes').innerHTML = '';
 
-    document.querySelector('.co_classes').innerHTML = '<p>Классы, где вы - соучитель</p>' + all_co_classes;
+    renderCoClasses();
 }
 
 
@@ -247,10 +293,7 @@ async function init_data() {
     await loadMyClasses();
     await loadCoClasses();
 
-    document.querySelector('.my_classes').insertAdjacentHTML('afterbegin', 
-    `<p>Ваши классы</p>
-    ${all_my_classes}`
-    )
+    renderMyClasses();
 }
 
 
@@ -259,4 +302,3 @@ init_data();
 
 document.querySelector('#my_classes').addEventListener('click', (event) => changeToMy(event))
 document.querySelector('#co_classes').addEventListener('click', (event) => changeToCo(event))
-
