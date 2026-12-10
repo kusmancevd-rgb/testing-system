@@ -9,10 +9,17 @@
 <body>
     <a class="name" href="/profile">{{ name }}</a>
     <br>
+    
+    <video id="student-camera" autoplay playsinline muted width="0" height="0"></video>
+
     <p class="testname">{{ test_name }}</p>
     <p class="testdescription">{{ test_description }}</p>
+
+    <button class="start">Начать тест</button>
+
     <div class="questions"></div>
-    <button class="submittest">Отправить тест</button>
+
     <script src="/static/student/test_for_student/test_for_student.js"></script>
+    
 </body>
 </html>

@@ -349,3 +349,14 @@ def load_classes_where_teacher_is_co_teacher(teacher_id):
         result.append(dct)
 
     return result
+
+
+def load_possible_answers(test_id):
+    test = json.loads(get_param_of_test(test_id)[5])
+
+    for question_key, question_value in test.items():
+        answers = question_value['answers']
+        for answer_key, answer_value in answers.items():
+            del test[question_key]['answers'][answer_key]['is_correct']
+
+    return test

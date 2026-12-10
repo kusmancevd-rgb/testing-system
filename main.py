@@ -442,7 +442,6 @@ def student_test(test_id):
         if student_already_started_test(current_user.username, test_id):
             return 'Error'
 
-        add_test_to_started(current_user.username, test_id, datetime.now())
         return render_template('student/test_for_student.html',
                                name=f"{current_user.familia.capitalize()} {current_user.name[0].upper()}",
                                test_name=get_param_of_test(test_id)[3],
@@ -455,10 +454,17 @@ def student_test(test_id):
             return jsonify({'type': 'error'})
 
         if req['type'] == 'get_test_info':
-            return jsonify({'type': 'success', 'test': get_param_of_test(test_id)[5], 'max_time': get_param_of_test(test_id)[6]})
-        # TODO: Отправлять без графы "Корректность"
-        # TODO: Фиксить полностью!
+            if student_already_started_test(current_user.username, test_id):
+                return jsonify({'type': 'error'})
+
+            add_test_to_started(current_user.username, test_id, datetime.now())
+
+            return jsonify({'type': 'success', 'test': load_possible_answers(test_id), 'max_time': get_param_of_test(test_id)[6]})
+
         if req['type'] == 'send_test':
+            if not student_already_started_test(current_user.username, test_id):
+                return jsonify({'type': 'error'})
+
             time_now = datetime.now()
 
             time_started = get_start_time(current_user.username, test_id)

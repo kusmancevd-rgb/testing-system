@@ -1,6 +1,13 @@
 let all_questions;
 let cheated_chance = 0;
 let time_left;
+let timerId;
+let timerForDevtools;
+let cur_state = 'pre';
+let timerForCamera;
+let questions_loaded = false;
+let test_request_send = false;
+
 
 async function loadQuestions() {
     console.log(window.location.href);
@@ -18,12 +25,15 @@ async function loadQuestions() {
 
     resp = await resp.json();
 
-    if (resp['type'] != 'success') { 
+    if (resp['type'] != 'success') {
+        window.location.href = '/student'
+        questions_loaded = false;
         return;
     }
 
+
     let questions = resp['test'];
-    questions = JSON.parse(questions);
+
     all_questions = questions;
 
     let result = '';
@@ -59,7 +69,13 @@ async function loadQuestions() {
         `<p class="time">${time_left}</p>`
     );
 
+    document.querySelector('.start').remove();
     document.querySelector('.questions').insertAdjacentHTML('afterbegin', result);
+    document.querySelector('body').insertAdjacentHTML('beforeend', `
+        <button class="submittest">Отправить тест</button>
+        `)
+    
+    questions_loaded = true;
 }
 
 
@@ -83,6 +99,12 @@ function createAnswerList() {
 
 
 async function sendTest() {
+    if (test_request_send) {
+        return;
+    }
+
+    test_request_send = true;
+
     let resp = await fetch(
         window.location.href,
         {
@@ -106,6 +128,8 @@ async function sendTest() {
     if (resp['type'] == 'success') {
         window.location.href = resp['url']
         return;
+    } else {
+        test_request_send = false;
     }
 }
 
@@ -125,21 +149,26 @@ async function decreaseTimer() {
 
 async function onVkladkaChange() {
     if (document.hidden) {
-        cheated_chance = 1;
-        await sendTest();
+        if (cur_state == 'pre') {
+            window.location.href = '/student';
+            return;
+        }
+
+        if (cur_state == 'started') {
+            cheated_chance = 1;
+            clearInterval(timerForDevtools);
+            await sendTest();
+        }
     }
 }
 
 
-async function checkMobile() {
+function checkMobile() {
     let user_agent = navigator.userAgent;
 
     let is_mobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(user_agent) && navigator.maxTouchPoints > 0 && window.innerWidth < 768
 
-    if (!is_mobile) {
-        cheated_chance = 1;
-        await sendTest();
-    }
+    return is_mobile;
 }
 
 
@@ -147,21 +176,115 @@ async function checkDevtoolsOpened() {
     let widthDiff = window.outerWidth - window.innerWidth;
     let heightDiff = window.outerHeight - window.innerHeight;
 
-    if (widthDiff > 160 || heightDiff > 160) {
-        cheated_chance = 1;
-        clearInterval(timerForDevtools);
-        await sendTest();
+    if (widthDiff > 160 || heightDiff > 500) {
+        if (cur_state == 'pre') {
+            window.location.href = '/student';
+            clearInterval(timerForDevtools);
+            return;
+        }
+
+        if (cur_state == 'started') {
+            cheated_chance = 1;
+            clearInterval(timerForDevtools);
+            await sendTest();
+        }
     }
 
 }
 
 
-loadQuestions();
-document.querySelector('.submittest').addEventListener('click', sendTest);
-let timerId = setInterval(decreaseTimer, 1000);
+async function startCamera() {
+    
+    const videoElement = document.getElementById('student-camera');
 
-document.addEventListener('visibilitychange', onVkladkaChange)
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia({ 
+            audio: false,
+            video: { facingMode: 'user' }
+        });
 
-checkMobile();
+        videoElement.srcObject = stream;
+    } catch {
+        return;
+    }
+}
 
-let timerForDevtools = setInterval(checkDevtoolsOpened, 500);
+
+function isCameraActive() {
+    const video = document.getElementById('student-camera');
+    if (!video) return false;
+
+    const stream = video.srcObject;
+    if (!stream || !stream.active) return false;
+
+    const track = stream.getVideoTracks()[0];
+    if (!track) return false;
+
+    const trackOk =
+        track.readyState === 'live' &&
+        track.enabled &&
+        !track.muted;
+
+    const videoOk =
+        video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA &&
+        !video.paused &&
+        !video.ended &&
+        video.videoWidth > 0 &&
+        video.videoHeight > 0;
+
+    return trackOk && videoOk;
+}
+
+
+async function init() {
+    // await loadQuestions();
+
+
+    // document.querySelector('.submittest').addEventListener('click', sendTest);
+    // timerId = setInterval(decreaseTimer, 1000);
+
+    document.addEventListener('visibilitychange', onVkladkaChange)
+    timerForDevtools = setInterval(checkDevtoolsOpened, 500);
+
+    await startCamera();
+
+    document.querySelector('.start').addEventListener('click', onStart);
+}
+
+
+async function checkCamera() {
+    // После начала теста.
+    if (!isCameraActive()) {
+        cheated_chance = 1;
+        clearInterval(timerForCamera);
+        await sendTest();
+    }
+}
+
+
+async function onStart() {
+    if (!checkMobile()) {
+        alert("Ваше устройство не подходит для сдачи теста!");
+        return;
+    }
+
+    if (!isCameraActive()) {
+        await startCamera();
+        return;
+    }
+
+    await loadQuestions();
+
+    if (!questions_loaded) {
+        return;
+    }
+
+    cur_state = 'started';
+    document.querySelector('.submittest').addEventListener('click', sendTest);
+    timerId = setInterval(decreaseTimer, 1000);
+
+    timerForCamera = setInterval(checkCamera, 1000);
+}
+
+
+init();
