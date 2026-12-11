@@ -504,7 +504,7 @@ def profile():
             if role == 'teacher':
                 if grade != '':
                     return jsonify({'type': 'error', 'text': 'У учителя не может быть класса'})
-                grade = ''
+                grade = None
             if role == 'student':
                 if grade == '':
                     grade = 1

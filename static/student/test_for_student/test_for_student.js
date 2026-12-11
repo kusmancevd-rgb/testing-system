@@ -1,3 +1,6 @@
+import { FilesetResolver, FaceLandmarker } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+
+
 let all_questions;
 let cheated_chance = 0;
 let time_left;
@@ -7,6 +10,124 @@ let cur_state = 'pre';
 let timerForCamera;
 let questions_loaded = false;
 let test_request_send = false;
+let timerEye;
+
+
+const EYE_SIDE_THRESHOLD = 0.55;  // глаза влево/вправо (0..1)
+const EYE_UP_THRESHOLD = 0.60;    // глаза вверх (0..1)
+const EYE_DOWN_THRESHOLD = 0.68;  // глаза вниз (0..1) — чуть выше из-за положения экрана телефона
+
+const head_right = 0.28;        // поворот головы в одну сторону (прямо ≈ 0.50)
+const head_left = 0.72;        // поворот головы в другую сторону
+const head_up = 0.42;   // наклон головы вверх (прямо ≈ 0.58–0.62)
+const head_down = 0.75; // наклон головы вниз
+
+const MIN_FACE_AREA = 0.02
+
+
+let faceLandmarker;
+
+
+let all_attempts = 0;
+let failed_attempts = 0;
+
+let is_ai_loaded = false;
+
+
+
+
+async function initEyeTracker() {
+    if (faceLandmarker) return;
+
+    while (!window.FaceLandmarker || !window.FilesetResolver) {
+        await new Promise(r => setTimeout(r, 100));
+    }
+
+    const fileset = await window.FilesetResolver.forVisionTasks(
+        "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+    );
+
+    faceLandmarker = await window.FaceLandmarker.createFromOptions(fileset, {
+        baseOptions: {
+            modelAssetPath: "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"
+        },
+        runningMode: "VIDEO",
+        numFaces: 1,
+        outputFaceBlendshapes: true
+    });
+
+    is_ai_loaded = true;
+}
+
+
+function isLookingAtScreen() {
+    const video = document.getElementById('student-camera');
+
+    if (!isCameraActive()) {
+        return {'type': 'error'};
+    }
+
+    if (!faceLandmarker) {
+        return {'type': 'false'};
+    }
+
+    // Проверка на то что лицо есть.
+    const res = faceLandmarker.detectForVideo(video, performance.now());
+    if (!res.faceLandmarks.length) {
+        return {'type': 'error'};
+    }
+
+    const lm = res.faceLandmarks[0];
+
+    // Проверка на минимальный размер лица
+    const area = Math.abs(lm[454].x - lm[234].x) * Math.abs(lm[152].y - lm[10].y);
+    if (area < MIN_FACE_AREA) {
+        return {'type': 'error'};
+    }
+
+    // Голова: влево/вправо (прямо ≈ 0.5) и вверх/вниз (прямо ≈ 0.6)
+    const yaw = (lm[1].x - lm[234].x) / (lm[454].x - lm[234].x);
+    const pitch = (lm[1].y - lm[10].y) / (lm[152].y - lm[10].y);
+    if (yaw < head_right || yaw > head_left || pitch < head_up || pitch > head_down) {
+        return {'type': 'false'};
+    }
+
+    // Глаза: влево/вправо и вверх/вниз (значения от 0 до 1)
+    const shapes = res.faceBlendshapes?.[0]?.categories;
+    if (shapes) {
+        const eye = (name) => shapes.find(s => s.categoryName === name)?.score || 0;
+
+        const lookLeft  = (eye('eyeLookOutLeft')  + eye('eyeLookInRight')) / 2;
+        const lookRight = (eye('eyeLookInLeft')   + eye('eyeLookOutRight')) / 2;
+        const lookUp    = (eye('eyeLookUpLeft')   + eye('eyeLookUpRight')) / 2;
+        const lookDown  = (eye('eyeLookDownLeft') + eye('eyeLookDownRight')) / 2;
+
+        if (lookLeft > EYE_SIDE_THRESHOLD || lookRight > EYE_SIDE_THRESHOLD || lookUp > EYE_UP_THRESHOLD || lookDown > EYE_DOWN_THRESHOLD) {
+            return {'type': 'false'};
+        }
+    }
+
+    return {'type': 'true'};
+}
+
+
+async function checkEyes() {
+    let status = isLookingAtScreen()['type'];
+
+    if (status == 'error') {
+        cheated_chance = 1;
+        clearInterval(timerEye);
+        await sendTest();
+    }
+
+    if (status == 'false') {
+        failed_attempts += 1;
+    }
+
+    all_attempts += 1;
+
+    cheated_chance = failed_attempts / all_attempts
+}
 
 
 async function loadQuestions() {
@@ -204,7 +325,10 @@ async function startCamera() {
         });
 
         videoElement.srcObject = stream;
+
+        alert("Камера успешно подключена. Нажмите 'Начать тест' для начала.")
     } catch {
+        alert("Ошибка чтения камеры. Разрешите использование камеры в настройках и попробуйте снова.")
         return;
     }
 }
@@ -246,9 +370,11 @@ async function init() {
     document.addEventListener('visibilitychange', onVkladkaChange)
     timerForDevtools = setInterval(checkDevtoolsOpened, 500);
 
-    await startCamera();
+    // await startCamera();
 
     document.querySelector('.start').addEventListener('click', onStart);
+
+    initEyeTracker();
 }
 
 
@@ -273,6 +399,10 @@ async function onStart() {
         return;
     }
 
+    if (!is_ai_loaded) {
+        alert("Необходимые файлы все еще загружаются, подождите или перезагрузите страницу")
+    }
+
     await loadQuestions();
 
     if (!questions_loaded) {
@@ -282,6 +412,7 @@ async function onStart() {
     cur_state = 'started';
     document.querySelector('.submittest').addEventListener('click', sendTest);
     timerId = setInterval(decreaseTimer, 1000);
+    timerEye = setInterval(checkEyes, 500);
 
     timerForCamera = setInterval(checkCamera, 1000);
 }
