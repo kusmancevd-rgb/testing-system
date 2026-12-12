@@ -61,7 +61,7 @@ function addAnswer(id) {
   addbutton.insertAdjacentHTML("beforebegin", `
     <input type="checkbox" id="check-${id}-${last_answer + 1}" class="answercheck">
     <input class="answer" id="answer-${id}-${last_answer + 1}" value="${id}-${last_answer + 1}">
-    <button class="delanswer" id="delanswer-${id}-${last_answer + 1}"><img src="/static/test_creation/trashbin.png"></button>
+    <button class="delanswer" id="delanswer-${id}-${last_answer + 1}"><img src="/static/teacher/test_creation/trashbin.png"></button>
     <br>`);
   obj[id].push(last_answer + 1);
   document.querySelector('#delanswer-' + id + '-' + (last_answer + 1)).addEventListener('click', () => deleteAnswer(id , last_answer + 1));

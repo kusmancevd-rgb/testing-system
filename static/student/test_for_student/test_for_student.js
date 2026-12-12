@@ -39,15 +39,11 @@ let is_ai_loaded = false;
 async function initEyeTracker() {
     if (faceLandmarker) return;
 
-    while (!window.FaceLandmarker || !window.FilesetResolver) {
-        await new Promise(r => setTimeout(r, 100));
-    }
-
-    const fileset = await window.FilesetResolver.forVisionTasks(
+    const fileset = await FilesetResolver.forVisionTasks(
         "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
     );
 
-    faceLandmarker = await window.FaceLandmarker.createFromOptions(fileset, {
+    faceLandmarker = await FaceLandmarker.createFromOptions(fileset, {
         baseOptions: {
             modelAssetPath: "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"
         },
@@ -118,6 +114,7 @@ async function checkEyes() {
         cheated_chance = 1;
         clearInterval(timerEye);
         await sendTest();
+        return;
     }
 
     if (status == 'false') {
@@ -401,6 +398,7 @@ async function onStart() {
 
     if (!is_ai_loaded) {
         alert("Необходимые файлы все еще загружаются, подождите или перезагрузите страницу")
+        return;
     }
 
     await loadQuestions();

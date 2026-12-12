@@ -390,6 +390,8 @@ def my_classes():
                 return jsonify({'type': 'error', 'error_message': 'Такого учителя не существует'})
             if load_user(co_teacher_id).role != 'teacher':
                 return jsonify({'type': 'error', 'error_message': 'Такого учителя не существует'})
+            if co_teacher_id == current_user.username:
+                return jsonify({'type': 'error', 'error_message': "Вы не можете добавить себя в со-учители."})
 
             add_co_teacher(class_id, co_teacher_id)
             return jsonify({'type': 'success'})
