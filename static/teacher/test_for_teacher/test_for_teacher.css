@@ -46,6 +46,11 @@ body {
     transform: translateY(-1px);
 }
 
+/* ---------- Скрываем лишние <br> ---------- */
+body > br {
+    display: none;
+}
+
 /* ---------- Заголовки теста ---------- */
 .test_name {
     font-size: 26px;
@@ -113,6 +118,7 @@ body {
 .image {
     display: block;
     width: 150px;
+    max-width: 100%;
     height: auto;
     margin: 12px 0;
     border-radius: 10px;

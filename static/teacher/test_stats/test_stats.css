@@ -46,6 +46,49 @@ body {
     transform: translateY(-1px);
 }
 
+/* ---------- Скрываем лишние <br> ---------- */
+body > br {
+    display: none;
+}
+
+/* ---------- Панель вкладок статистики ---------- */
+body > span:not(.test_name) {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 6px;
+    margin: 0 0 22px 0;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e6ecf3;
+    box-shadow: 0 4px 14px rgba(44, 62, 80, 0.08),
+                0 1px 3px rgba(44, 62, 80, 0.06);
+}
+
+body > span:not(.test_name) a {
+    display: inline-block;
+    padding: 9px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #5b7a9b;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body > span:not(.test_name) a:hover {
+    background: #eaf1f9;
+    color: #2f5a86;
+}
+
+/* Активная вкладка (Список решений) */
+body > span:not(.test_name) a:first-child {
+    color: #ffffff;
+    background: linear-gradient(180deg, #6aa9e0 0%, #4f92cf 100%);
+    box-shadow: 0 2px 6px rgba(79, 146, 207, 0.35);
+}
+
 /* ---------- Заголовок с названием теста ---------- */
 .test_name {
     display: block;
@@ -66,6 +109,53 @@ body {
 .test_name a:hover {
     color: #2f5a86;
     border-bottom: 2px solid #2f5a86;
+}
+
+/* ---------- Форма назначения теста классу ---------- */
+.class_id_form {
+    width: 100%;
+    max-width: 320px;
+    margin: 0 0 14px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.class_id_input {
+    width: 100%;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 15px;
+    color: #2c3e50;
+    background: #ffffff;
+    border: 1.5px solid #dbe3ec;
+    border-radius: 8px;
+    outline: none;
+    text-align: center;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.class_id_input:hover {
+    border-color: #b9c8d9;
+}
+
+.class_id_input:focus {
+    border-color: #5b9bd5;
+    box-shadow: 0 0 0 3px rgba(91, 155, 213, 0.18);
+}
+
+/* ---------- Сообщение после назначения класса ---------- */
+.message {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 0 16px 0;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #2f5a86;
+    background: #eaf1f9;
+    border: 1px solid #c9d9ea;
+    border-radius: 8px;
+    text-align: center;
 }
 
 /* ---------- НОВОЕ: Фильтр по классам ---------- */
@@ -111,7 +201,8 @@ body {
     box-shadow: 0 4px 14px rgba(44, 62, 80, 0.08),
                 0 1px 3px rgba(44, 62, 80, 0.06);
     border: 1px solid #e6ecf3;
-    overflow: hidden; 
+    overflow-x: auto;
+    overflow-y: hidden;
     text-align: center; 
     padding: 20px 0;
 }
@@ -130,7 +221,7 @@ body {
 
 .table th,
 .table td {
-    padding: 16px 24px;
+    padding: 14px 16px;
     border: none;
     border-bottom: 1px solid #e6ecf3; 
     color: #2c3e50;
@@ -156,7 +247,7 @@ body {
     transition: background-color 0.2s ease;
 }
 
-.table tbody tr:hover {
+.table tr:not(:first-child):hover {
     background-color: #fcfdfe; 
 }
 
@@ -191,8 +282,21 @@ body {
         padding: 8px 16px;
     }
 
+    body > span:not(.test_name) {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    body > span:not(.test_name) a {
+        text-align: center;
+    }
+
     .test_name {
         font-size: 20px;
+    }
+
+    .class_id_form {
+        max-width: 100%;
     }
 
     .grade {

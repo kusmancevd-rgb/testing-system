@@ -1,4 +1,5 @@
 import { FilesetResolver, FaceLandmarker } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+import { shuffle } from 'es-toolkit';
 
 
 let all_questions;
@@ -170,7 +171,9 @@ async function loadQuestions() {
             s += "<br>";
         }
 
-        for (let answer of Object.keys(question['answers'])) {
+        let answers = shuffle(Object.keys(question['answers']));
+
+        for (let answer of answers) {
             s += `<input type="checkbox" id='answer-${question_key.slice(9)}-${answer.slice(7)}'>`;
             s += `<span class=answer>${question['answers'][answer]['answer']}</span>`;
             s += "<br>";
@@ -412,7 +415,11 @@ async function onStart() {
     timerId = setInterval(decreaseTimer, 1000);
     timerEye = setInterval(checkEyes, 500);
 
+    document.querySelector('.warning').remove();
+
     timerForCamera = setInterval(checkCamera, 1000);
+
+
 }
 
 

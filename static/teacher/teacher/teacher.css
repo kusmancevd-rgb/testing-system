@@ -46,6 +46,11 @@ body {
     transform: translateY(-1px);
 }
 
+/* ---------- Скрываем лишние <br> ---------- */
+body > br {
+    display: none;
+}
+
 /* ---------- Общие настройки ширины для контента ---------- */
 body > p,
 .create_test,
@@ -184,28 +189,6 @@ body > p:last-of-type {
     box-shadow: none;
 }
 
-/* ---------- Адаптив для мобилок ---------- */
-@media (max-width: 640px) {
-    body {
-        padding: 70px 16px 30px;
-    }
-
-    .name {
-        top: 15px;
-        right: 15px;
-        font-size: 14px;
-        padding: 8px 16px;
-    }
-
-    body > p:first-of-type {
-        font-size: 20px;
-    }
-
-    .my_tests > a > div {
-        padding: 16px 20px;
-    }
-}
-
 /* ---------- Кнопка "Создать класс" ---------- */
 .create_class {
     padding: 12px 32px;
@@ -218,12 +201,23 @@ body > p:last-of-type {
     border-radius: 8px;
     cursor: pointer;
     box-shadow: 0 3px 10px rgba(79, 146, 207, 0.4);
-    transition: all 0.2s ease;
-    margin-left: 10px;
-    margin-bottom: 10px;
+    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+    margin: 0 0 10px 0;
 }
+
 .create_class:hover {
     background: linear-gradient(180deg, #5d9dd8 0%, #4285c2 100%);
+    box-shadow: 0 5px 16px rgba(79, 146, 207, 0.5);
+}
+
+.create_class:active {
+    transform: translateY(1px) scale(0.99);
+    box-shadow: 0 1px 3px rgba(79, 146, 207, 0.4);
+}
+
+.create_class:focus-visible {
+    outline: 3px solid rgba(91, 155, 213, 0.35);
+    outline-offset: 2px;
 }
 
 /* ---------- Форма создания класса (внутри .grade) ---------- */
@@ -237,12 +231,16 @@ body > p:last-of-type {
     padding: 12px 16px;
     font-family: inherit;
     font-size: 15px;
+    color: #2c3e50;
     background: #ffffff;
     border: 1.5px solid #dbe3ec;
     border-radius: 8px;
     outline: none;
     margin-bottom: 10px;
-    transition: all 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.grade input.class_name:hover {
+    border-color: #b9c8d9;
 }
 .grade input.class_name:focus {
     border-color: #5b9bd5;
@@ -250,12 +248,28 @@ body > p:last-of-type {
 }
 .grade button.submit_class {
     padding: 10px 24px;
+    font-family: inherit;
+    font-size: 15px;
     font-weight: 600;
     color: #ffffff;
-    background: #4f92cf;
+    background: linear-gradient(180deg, #6aa9e0 0%, #4f92cf 100%);
     border: none;
     border-radius: 8px;
     cursor: pointer;
+    box-shadow: 0 2px 6px rgba(79, 146, 207, 0.35);
+    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+}
+.grade button.submit_class:hover {
+    background: linear-gradient(180deg, #5d9dd8 0%, #4285c2 100%);
+    box-shadow: 0 4px 12px rgba(79, 146, 207, 0.45);
+}
+.grade button.submit_class:active {
+    transform: translateY(1px) scale(0.99);
+    box-shadow: 0 1px 3px rgba(79, 146, 207, 0.4);
+}
+.grade button.submit_class:focus-visible {
+    outline: 3px solid rgba(91, 155, 213, 0.35);
+    outline-offset: 2px;
 }
 
 /* ---------- Сообщения ---------- */
@@ -293,8 +307,7 @@ body > p:last-of-type {
     cursor: pointer;
     box-shadow: 0 3px 10px rgba(79, 146, 207, 0.15);
     transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
-    margin-left: 10px;
-    margin-bottom: 10px;
+    margin: 0 0 10px 0;
 }
 
 .class_control:hover {
@@ -310,4 +323,38 @@ body > p:last-of-type {
 .class_control:focus-visible {
     outline: 3px solid rgba(79, 146, 207, 0.4);
     outline-offset: 2px;
+}
+
+/* ---------- Адаптив для мобилок ---------- */
+@media (max-width: 640px) {
+    body {
+        padding: 70px 16px 30px;
+    }
+
+    .name {
+        top: 15px;
+        right: 15px;
+        font-size: 14px;
+        padding: 8px 16px;
+    }
+
+    body > p:first-of-type {
+        font-size: 20px;
+    }
+
+    .class_control,
+    .create_test,
+    .create_class {
+        width: 100%;
+        max-width: 320px;
+        text-align: center;
+    }
+
+    .grade button.submit_class {
+        width: 100%;
+    }
+
+    .my_tests > a > div {
+        padding: 16px 20px;
+    }
 }

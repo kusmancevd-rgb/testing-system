@@ -5,6 +5,8 @@
     width: 100px;
     display: inline-block;
     margin-left: 10px;
+    margin-top: 4px;
+    margin-bottom: 4px;
 }
 
 .addanswer {
@@ -409,43 +411,6 @@ body > br {
     display: none;
 }
 
-/* ---------- Адаптив ---------- */
-@media (max-width: 640px) {
-    body {
-        padding: 70px 16px 30px;
-    }
-
-    .name {
-        top: 15px;
-        right: 15px;
-        font-size: 14px;
-        padding: 8px 16px;
-    }
-
-    .questions > div {
-        padding: 18px 16px;
-    }
-
-    .question {
-        width: 100%;
-        margin-bottom: 8px;
-    }
-
-    .answercheck {
-        margin-left: 0;
-    }
-
-    .addanswer {
-        margin-left: 0;
-    }
-
-    label[for^="addimage"],
-    .delimage {
-        margin-left: 0;
-        margin-right: 8px;
-    }
-}
-
 /* ---------- Поле ввода максимального балла ---------- */
 .max_score {
     width: 60px;
@@ -479,18 +444,19 @@ body > br {
 
 /* ---------- Поле ввода времени для теста (учитель) ---------- */
 input.time {
-    width: 80px;
+    display: block;
+    width: 220px;
+    max-width: 100%;
     font-family: inherit;
     font-size: 15px;
     color: #2c3e50;
     background: #f7f9fc;
     border: 1.5px solid #dbe3ec;
     border-radius: 8px;
-    padding: 10px 12px;
+    padding: 10px 14px;
     outline: none;
     text-align: center;
-    margin-left: 8px;
-    vertical-align: middle;
+    margin: 0 auto 22px auto;
     transition: border-color 0.2s ease,
                 background 0.2s ease,
                 box-shadow 0.2s ease;
@@ -505,4 +471,46 @@ input.time:focus {
     border-color: #5b9bd5;
     background: #ffffff;
     box-shadow: 0 0 0 3px rgba(91, 155, 213, 0.18);
+}
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 640px) {
+    body {
+        padding: 70px 16px 30px;
+    }
+
+    .name {
+        top: 15px;
+        right: 15px;
+        font-size: 14px;
+        padding: 8px 16px;
+    }
+
+    .questions > div {
+        padding: 18px 16px;
+    }
+
+    .question {
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+    .answercheck {
+        margin-left: 0;
+    }
+
+    .addanswer {
+        margin-left: 0;
+    }
+
+    .max_score {
+        margin-left: 4px;
+        margin-top: 4px;
+    }
+
+    label[for^="addimage"],
+    .delimage {
+        margin-left: 0;
+        margin-right: 8px;
+    }
 }

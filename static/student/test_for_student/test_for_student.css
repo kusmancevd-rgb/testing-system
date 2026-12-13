@@ -51,6 +51,15 @@ body > br {
     display: none;
 }
 
+/* ---------- Скрытый видеопоток камеры (без display: none для работы MediaPipe) ---------- */
+#student-camera {
+    position: absolute;
+    width: 0;
+    height: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
 /* ---------- Заголовки теста ---------- */
 .testname {
     font-size: 28px;
@@ -66,6 +75,55 @@ body > br {
     margin: 0 0 20px 0;
     text-align: center;
     max-width: 820px;
+}
+
+/* ---------- Кнопка «Начать тест» ---------- */
+.start {
+    display: inline-block;
+    padding: 14px 36px;
+    margin: 10px 0 24px 0;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(180deg, #58b98b 0%, #3f9d70 100%);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(63, 157, 112, 0.4);
+    transition: background 0.2s ease,
+                box-shadow 0.2s ease,
+                transform 0.1s ease;
+}
+
+.start:hover {
+    background: linear-gradient(180deg, #4caf7d 0%, #369063 100%);
+    box-shadow: 0 5px 16px rgba(63, 157, 112, 0.5);
+}
+
+.start:active {
+    transform: translateY(1px) scale(0.99);
+    box-shadow: 0 1px 3px rgba(63, 157, 112, 0.4);
+}
+
+.start:focus-visible {
+    outline: 3px solid rgba(88, 185, 139, 0.4);
+    outline-offset: 2px;
+}
+
+/* ---------- Предупреждение о прокторинге ---------- */
+.warning {
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto 24px auto;
+    padding: 16px 22px;
+    background: #fdecea;
+    border: 1.5px solid #f3c1bb;
+    border-radius: 12px;
+    color: #a12b1e;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
 }
 
 /* ---------- Таймер (JS вставляет его после описания) ---------- */
@@ -227,6 +285,17 @@ body > br {
 
     .testdescription {
         font-size: 15px;
+    }
+
+    .start {
+        width: 100%;
+        max-width: 320px;
+        padding: 13px 24px;
+    }
+
+    body > p:not([class]) {
+        padding: 14px 16px;
+        font-size: 13px;
     }
 
     .time {

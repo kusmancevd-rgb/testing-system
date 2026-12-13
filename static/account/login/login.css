@@ -91,7 +91,7 @@ body > div:first-child p:last-child {
 }
 
 /* Скрываем <br> — они не нужны, потому что поля теперь block */
-body > div:last-child br {
+body > div br {
     display: none;
 }
 

@@ -46,6 +46,11 @@ body {
     transform: translateY(-1px);
 }
 
+/* ---------- Скрываем лишние <br> ---------- */
+body > br {
+    display: none;
+}
+
 /* ---------- Заголовок с названием теста ---------- */
 .test_name {
     display: block;
@@ -141,7 +146,7 @@ body {
     transition: background-color 0.2s ease;
 }
 
-.table tr:hover {
+.table tr:not(:first-child):hover {
     background-color: #fcfdfe;
 }
 
@@ -174,6 +179,10 @@ body {
 
     .test_name {
         font-size: 20px;
+    }
+
+    .student_name {
+        font-size: 16px;
     }
 
     .solution_info {

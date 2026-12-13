@@ -56,8 +56,41 @@ body > br {
     font-size: 24px;
     font-weight: 600;
     color: #2c3e50;
-    margin: 0 0 10px 0;
+    margin: 0 0 14px 0;
     text-align: center;
+}
+
+/* ---------- Ссылка-кнопка «Моя статистика» ---------- */
+.my_stats {
+    display: inline-block;
+    padding: 10px 26px;
+    margin: 6px 0 24px 0;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: #4f92cf;
+    text-decoration: none;
+    background: #ffffff;
+    border: 2px solid #4f92cf;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(79, 146, 207, 0.15);
+    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+}
+
+.my_stats:hover {
+    background: #eaf1f9;
+    box-shadow: 0 5px 16px rgba(79, 146, 207, 0.3);
+}
+
+.my_stats:active {
+    transform: translateY(1px) scale(0.99);
+    box-shadow: 0 1px 3px rgba(79, 146, 207, 0.2);
+}
+
+.my_stats:focus-visible {
+    outline: 3px solid rgba(79, 146, 207, 0.4);
+    outline-offset: 2px;
 }
 
 /* ---------- Подсказка над формой ---------- */
@@ -140,34 +173,42 @@ body > br {
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* ---------- Адаптив для мобилок ---------- */
-@media (max-width: 480px) {
-    body {
-        padding: 70px 16px 30px;
-    }
+/* ---------- Селект сортировки заданий ---------- */
+.order_select {
+    width: 100%;
+    max-width: 250px;
+    margin: 28px 0 0 0;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 15px;
+    color: #2c3e50;
+    background-color: #ffffff;
+    border: 1.5px solid #dbe3ec;
+    border-radius: 8px;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%237a8a9b' d='M6 8L0 0h12z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
 
-    .name {
-        top: 15px;
-        right: 15px;
-        font-size: 14px;
-        padding: 8px 16px;
-    }
+.order_select:hover {
+    border-color: #b9c8d9;
+}
 
-    .greeting {
-        font-size: 20px;
-    }
+.order_select:focus {
+    border-color: #5b9bd5;
+    box-shadow: 0 0 0 3px rgba(91, 155, 213, 0.18);
+}
 
-    .input_message {
-        font-size: 15px;
-    }
-
-    .input_test {
-        padding: 20px 18px;
-    }
-
-    .input {
-        font-size: 16px;
-    }
+.order_select option {
+    color: #2c3e50;
+    background-color: #ffffff;
 }
 
 /* ---------- Карточки заданий (назначенные тесты) ---------- */
@@ -177,7 +218,19 @@ body > br {
     display: flex;
     flex-direction: column;
     gap: 16px;
-    margin-top: 30px;
+    margin-top: 18px;
+}
+
+.assignments:not(:has(a)):not(:empty) {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 30px 20px;
+    text-align: center;
+    color: #7a8a9b;
+    font-style: italic;
+    border: 1px dashed #c9d9ea;
+    box-shadow: none;
+    font-size: 16px;
 }
 
 .assignments > a {
@@ -212,4 +265,48 @@ body > br {
     font-size: 15px;
     color: #5b7a9b;
     margin: 0;
+}
+
+/* ---------- Адаптив для мобилок ---------- */
+@media (max-width: 480px) {
+    body {
+        padding: 70px 16px 30px;
+    }
+
+    .name {
+        top: 15px;
+        right: 15px;
+        font-size: 14px;
+        padding: 8px 16px;
+    }
+
+    .greeting {
+        font-size: 20px;
+    }
+
+    .my_stats {
+        width: 100%;
+        max-width: 420px;
+        text-align: center;
+    }
+
+    .input_message {
+        font-size: 15px;
+    }
+
+    .input_test {
+        padding: 20px 18px;
+    }
+
+    .input {
+        font-size: 16px;
+    }
+
+    .order_select {
+        max-width: 100%;
+    }
+
+    .assignment {
+        padding: 16px 18px;
+    }
 }

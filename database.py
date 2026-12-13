@@ -12,7 +12,7 @@ def create_tables():
                    CREATE TABLE IF NOT EXISTS user
                    (
                        username TEXT PRIMARY KEY,
-                       password TEXT,
+                       password_hash TEXT,
                        role     TEXT,
                        name     TEXT,
                        familia  TEXT,
@@ -103,11 +103,11 @@ def get_user(username):
     return resp
 
 
-def insert_user(username, password, role, name, familia, grade):
+def insert_user(username, password_hash, role, name, familia, grade):
     conn = sqlite3.connect('db.sqlite3')
     cursor = conn.cursor()
-    cursor.execute('INSERT INTO user (username, password, role, name, familia, grade) '
-                   'VALUES (?, ?, ?, ?, ?, ?)', (username, password, role, name, familia, grade))
+    cursor.execute('INSERT INTO user (username, password_hash, role, name, familia, grade) '
+                   'VALUES (?, ?, ?, ?, ?, ?)', (username, password_hash, role, name, familia, grade))
     conn.commit()
     conn.close()
 

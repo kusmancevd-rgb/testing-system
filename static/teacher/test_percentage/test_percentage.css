@@ -1,0 +1,226 @@
+/* ============================================================= */
+/*  ДИЗАЙН СТРАНИЦЫ ПРОЦЕНТА КОРРЕКТНОСТИ ЗАДАНИЙ                */
+/* ============================================================= */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* ---------- Базовая типографика и фон ---------- */
+body {
+    font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #eef2f7 0%, #dfe7f1 100%);
+    margin: 0;
+    padding: 80px 20px 40px;
+    min-height: 100vh;
+    color: #2c3e50;
+    font-size: 15px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ---------- Имя пользователя (Правый верхний угол) ---------- */
+.name {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: inline-block;
+    padding: 10px 20px;
+    background: #ffffff;
+    color: #4f92cf;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    border-radius: 30px;
+    box-shadow: 0 4px 14px rgba(44, 62, 80, 0.08),
+                0 1px 3px rgba(44, 62, 80, 0.06);
+    border: 1px solid #e6ecf3;
+    transition: box-shadow 0.2s ease, color 0.2s ease, transform 0.1s ease;
+    z-index: 100;
+}
+
+.name:hover {
+    color: #2f5a86;
+    box-shadow: 0 6px 20px rgba(44, 62, 80, 0.12),
+                0 2px 6px rgba(44, 62, 80, 0.08);
+    transform: translateY(-1px);
+}
+
+/* ---------- Скрываем лишние <br> ---------- */
+body > br {
+    display: none;
+}
+
+/* ---------- Панель вкладок статистики ---------- */
+body > span:not(.test_name) {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 6px;
+    margin: 0 0 22px 0;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e6ecf3;
+    box-shadow: 0 4px 14px rgba(44, 62, 80, 0.08),
+                0 1px 3px rgba(44, 62, 80, 0.06);
+}
+
+body > span:not(.test_name) a {
+    display: inline-block;
+    padding: 9px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #5b7a9b;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body > span:not(.test_name) a:hover {
+    background: #eaf1f9;
+    color: #2f5a86;
+}
+
+/* Активная вкладка (Процент корректности) */
+body > span:not(.test_name) a:last-child {
+    color: #ffffff;
+    background: linear-gradient(180deg, #6aa9e0 0%, #4f92cf 100%);
+    box-shadow: 0 2px 6px rgba(79, 146, 207, 0.35);
+}
+
+/* ---------- Заголовок с названием теста ---------- */
+.test_name {
+    display: block;
+    font-size: 24px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin: 0 0 20px 0;
+    text-align: center;
+}
+
+.test_name a {
+    color: #4f92cf;
+    text-decoration: none;
+    border-bottom: 2px dashed #b9c8d9;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.test_name a:hover {
+    color: #2f5a86;
+    border-bottom: 2px solid #2f5a86;
+}
+
+/* ---------- Фильтр по классам ---------- */
+.grade {
+    width: 100%;
+    max-width: 280px;
+    margin: 0 0 20px 0;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 15px;
+    color: #2c3e50;
+    background-color: #ffffff;
+    border: 1.5px solid #dbe3ec;
+    border-radius: 8px;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%237a8a9b' d='M6 8L0 0h12z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.grade:hover {
+    border-color: #b9c8d9;
+}
+
+.grade:focus {
+    border-color: #5b9bd5;
+    box-shadow: 0 0 0 3px rgba(91, 155, 213, 0.18);
+}
+
+.grade option {
+    color: #2c3e50;
+    background-color: #ffffff;
+}
+
+/* ---------- Карточка графика / заглушки (.percantage) ---------- */
+.percantage {
+    width: 100%;
+    max-width: 820px;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 24px 28px;
+    box-shadow: 0 4px 14px rgba(44, 62, 80, 0.08),
+                0 1px 3px rgba(44, 62, 80, 0.06);
+    border: 1px solid #e6ecf3;
+    transition: box-shadow 0.25s ease;
+}
+
+.percantage:hover {
+    box-shadow: 0 8px 24px rgba(44, 62, 80, 0.13),
+                0 2px 6px rgba(44, 62, 80, 0.08);
+}
+
+#graph {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* ---------- Заглушка, если решений нет ---------- */
+.percantage:has(> p) {
+    border: 1px dashed #c9d9ea;
+    box-shadow: none;
+}
+
+.percantage > p {
+    margin: 0;
+    padding: 14px 0;
+    text-align: center;
+    color: #7a8a9b;
+    font-style: italic;
+    font-size: 16px;
+}
+
+/* ---------- Адаптив для мобилок ---------- */
+@media (max-width: 640px) {
+    body {
+        padding: 70px 16px 30px;
+    }
+
+    .name {
+        top: 15px;
+        right: 15px;
+        font-size: 14px;
+        padding: 8px 16px;
+    }
+
+    body > span:not(.test_name) {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    body > span:not(.test_name) a {
+        text-align: center;
+    }
+
+    .test_name {
+        font-size: 20px;
+    }
+
+    .grade {
+        max-width: 100%;
+    }
+
+    .percantage {
+        padding: 16px 14px;
+    }
+}

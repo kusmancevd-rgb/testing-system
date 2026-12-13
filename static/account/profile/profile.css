@@ -1,0 +1,184 @@
+/* ============================================================= */
+/*  ДИЗАЙН СТРАНИЦЫ ПРОФИЛЯ (в стиле login / register)           */
+/* ============================================================= */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* ---------- Фон на всю страницу ---------- */
+html {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #eef2f7 0%, #dfe7f1 100%) fixed;
+    padding: 60px 20px;
+}
+
+/* ---------- Карточка редактирования профиля ---------- */
+body {
+    font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #2c3e50;
+    font-size: 15px;
+    max-width: 420px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 28px 30px;
+    box-shadow: 0 4px 14px rgba(44, 62, 80, 0.08),
+                0 1px 3px rgba(44, 62, 80, 0.06);
+    border: 1px solid #e6ecf3;
+    transition: box-shadow 0.25s ease;
+}
+
+body:hover {
+    box-shadow: 0 8px 24px rgba(44, 62, 80, 0.13),
+                0 2px 6px rgba(44, 62, 80, 0.08);
+}
+
+/* ---------- Скрываем <br> — элементы теперь блочные ---------- */
+body > br {
+    display: none;
+}
+
+/* ---------- Заголовок карточки ---------- */
+body > p:first-of-type {
+    margin: 0 0 22px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e6ecf3;
+    font-size: 20px;
+    font-weight: 600;
+    color: #2c3e50;
+    line-height: 1.3;
+    text-align: center;
+}
+
+/* ---------- Поля ввода ---------- */
+.name_input,
+.familia_input,
+.grade_input {
+    display: block;
+    width: 100%;
+    font-family: inherit;
+    font-size: 15px;
+    color: #2c3e50;
+    background-color: #f7f9fc;
+    border: 1.5px solid #dbe3ec;
+    border-radius: 8px;
+    padding: 10px 14px;
+    outline: none;
+    margin-bottom: 12px;
+    transition: border-color 0.2s ease,
+                background-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.name_input:hover,
+.familia_input:hover,
+.grade_input:hover {
+    border-color: #b9c8d9;
+    background-color: #ffffff;
+}
+
+.name_input:focus,
+.familia_input:focus,
+.grade_input:focus {
+    border-color: #5b9bd5;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(91, 155, 213, 0.18);
+}
+
+/* ---------- Кнопка «Сохранить» ---------- */
+.save_button {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px 20px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(180deg, #58b98b 0%, #3f9d70 100%);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(63, 157, 112, 0.4);
+    transition: background 0.2s ease,
+                box-shadow 0.2s ease,
+                transform 0.1s ease;
+}
+
+.save_button:hover {
+    background: linear-gradient(180deg, #4caf7d 0%, #369063 100%);
+    box-shadow: 0 5px 16px rgba(63, 157, 112, 0.5);
+}
+
+.save_button:active {
+    transform: translateY(1px) scale(0.99);
+    box-shadow: 0 1px 3px rgba(63, 157, 112, 0.4);
+}
+
+.save_button:focus-visible {
+    outline: 3px solid rgba(88, 185, 139, 0.4);
+    outline-offset: 2px;
+}
+
+/* ---------- Сообщение об ошибке ---------- */
+.error_message {
+    margin: 12px 0 0;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: #a12b1e;
+    background: #fdecea;
+    border: 1.5px solid #f3c1bb;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* ---------- Кнопка «Выйти из аккаунта» ---------- */
+.logout_button {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 11px 20px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: #c0392b;
+    background: #fdecea;
+    border: 1.5px solid #f3c1bb;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                border-color 0.2s ease,
+                color 0.2s ease,
+                transform 0.1s ease;
+}
+
+.logout_button:hover {
+    background: #f8d7d2;
+    border-color: #e8a89f;
+    color: #96281b;
+}
+
+.logout_button:active {
+    transform: translateY(1px) scale(0.99);
+}
+
+.logout_button:focus-visible {
+    outline: 3px solid rgba(192, 57, 43, 0.25);
+    outline-offset: 2px;
+}
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 480px) {
+    html {
+        padding: 30px 14px;
+    }
+
+    body {
+        padding: 22px 18px;
+    }
+
+    body > p:first-of-type {
+        font-size: 18px;
+    }
+}

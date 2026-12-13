@@ -1,4 +1,5 @@
 from flask import Flask, render_template, request, redirect, url_for, flash, jsonify, send_from_directory
+from werkzeug.security import generate_password_hash, check_password_hash
 from flask_login import LoginManager, UserMixin, login_user, login_required, current_user, logout_user
 from datetime import datetime
 from utils import *
@@ -38,9 +39,9 @@ def add_headers_and_inject_script(response):
 
 
 class User(UserMixin):
-    def __init__(self, username, password, role, name, familia, grade):
+    def __init__(self, username, password_hash, role, name, familia, grade):
         self.username = username
-        self.password = password
+        self.password_hash = password_hash
         self.role = role
         self.name = name
         self.familia = familia
@@ -86,7 +87,7 @@ def login_page():
         if not user:
             return jsonify({'type': 'IncorData', 'html': 'некорректный пользователь'})
 
-        if user.password == password:
+        if check_password_hash(current_user.password_hash, password):
             login_user(user, remember=True)
             if user.role == 'teacher':
                 return jsonify({'type': 'Redirect', 'url': url_for('teacher_page')})
@@ -142,7 +143,9 @@ def register_page():
         if role == 'teacher':
             grade = None
 
-        insert_user(username, password, role, name, familia, grade)
+        password_hash = generate_password_hash(password)
+
+        insert_user(username, password_hash, role, name, familia, grade)
         user = load_user(username)
 
         login_user(user, remember=True)
@@ -157,7 +160,7 @@ def register_page():
 @login_required
 def teacher_page():
     if current_user.role != 'teacher':
-        return "No permission"
+        return render_template('on_error/on_error.html')
 
     if request.method == 'GET':
         return render_template('teacher/teacher.html', name=f"{current_user.familia.capitalize()} {current_user.name[0].upper()}")
@@ -188,7 +191,7 @@ def teacher_page():
 @login_required
 def test_creation_page():
     if current_user.role != 'teacher':
-        return "No permission"
+        return render_template('on_error/on_error.html')
 
     if request.method == 'GET':
         return render_template('teacher/test_creation.html', name=f"{current_user.familia.capitalize()} {current_user.name[0].upper()}")
@@ -206,11 +209,11 @@ def test_creation_page():
 @login_required
 def test_stats(test_id):
     if not get_param_of_test(test_id):
-        return "No such test"
+        return render_template('on_error/on_error.html')
     if current_user.role != 'teacher':
-        return "No permission"
+        return render_template('on_error/on_error.html')
     if get_creator_of_test(test_id) != current_user.username:
-        return "No permission"
+        return render_template('on_error/on_error.html')
 
     if request.method == 'GET':
         test_info = get_param_of_test(test_id)
@@ -251,11 +254,11 @@ def test_stats(test_id):
 @login_required
 def test_percentage(test_id):
     if not get_param_of_test(test_id):
-        return "No such test"
+        return render_template('on_error/on_error.html')
     if current_user.role != 'teacher':
-        return "No permission"
+        return render_template('on_error/on_error.html')
     if get_creator_of_test(test_id) != current_user.username:
-        return "No permission"
+        return render_template('on_error/on_error.html')
 
     if request.method == 'GET':
         test_info = get_param_of_test(test_id)
@@ -277,11 +280,11 @@ def test_percentage(test_id):
 @login_required
 def solution(solution_id):
     if not get_info_of_solution(solution_id):
-        return "NO such solution"
+        return render_template('on_error/on_error.html')
     if current_user.role != 'teacher':
-        return "NO PERMISSION"
+        return render_template('on_error/on_error.html')
     if get_creator_of_solution(solution_id) != current_user.username:
-        return "NO PERMISSION"
+        return render_template('on_error/on_error.html')
 
     if request.method == 'GET':
         test_info = get_param_of_test(get_info_of_solution(solution_id)[1])
@@ -310,11 +313,11 @@ def solution(solution_id):
 @login_required
 def teacher_test(test_id):
     if not get_param_of_test(test_id):
-        return "No such test"
+        return render_template('on_error/on_error.html')
     if current_user.role != 'teacher':
-        return "NO PERMISSION"
+        return render_template('on_error/on_error.html')
     if get_param_of_test(test_id)[1] != current_user.username:
-        return "No Permission"
+        return render_template('on_error/on_error.html')
 
     if request.method == 'GET':
         test_info = get_param_of_test(test_id)
@@ -343,7 +346,7 @@ def teacher_test(test_id):
 def my_classes():
     # TODO: Мои классы где я соучитель
     if current_user.role != 'teacher':
-        return "No permission"
+        return render_template('on_error/on_error.html')
 
     if request.method == 'GET':
         return render_template('teacher/my_classes.html',
@@ -405,7 +408,7 @@ def my_classes():
 @login_required
 def student_page():
     if current_user.role != 'student':
-        return "No permission"
+        return render_template('on_error/on_error.html')
 
     if request.method == 'GET':
         return render_template('student/student.html',
@@ -436,13 +439,13 @@ def student_page():
 @login_required
 def student_test(test_id):
     if current_user.role != 'student':
-        return "No permission"
+        return render_template('on_error/on_error.html')
     if not get_param_of_test(test_id):
-        return "No such test"
+        return render_template('on_error/on_error.html')
 
     if request.method == 'GET':
         if student_already_started_test(current_user.username, test_id):
-            return 'Error'
+            return render_template('on_error/on_error.html')
 
         return render_template('student/test_for_student.html',
                                name=f"{current_user.familia.capitalize()} {current_user.name[0].upper()}",
@@ -529,11 +532,11 @@ def profile():
 @login_required
 def student_stats(student_id):
     if not get_user(student_id):
-        return "No such student"
+        return render_template('on_error/on_error.html')
     if get_user(student_id)[2] != 'student':
-        return "No such student"
+        return render_template('on_error/on_error.html')
     if current_user.role != 'teacher':
-        return "No permission"
+        return render_template('on_error/on_error.html')
 
     if request.method == 'GET':
         student_info = get_user(student_id)
@@ -554,7 +557,7 @@ def student_stats(student_id):
 @login_required
 def my_stats():
     if current_user.role != 'student':
-        return "No permission"
+        return render_template('on_error/on_error.html')
 
     if request.method == 'GET':
         return render_template('student/my_stats.html',
