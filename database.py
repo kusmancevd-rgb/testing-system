@@ -84,7 +84,7 @@ def create_tables():
 
     conn.commit()
 
-    cursor.execute("INSERT OR IGNORE INTO user (username, password, role, name, familia, grade)"
+    cursor.execute("INSERT OR IGNORE INTO user (username, password_hash, role, name, familia, grade)"
                    " VALUES ('admin', 'AAAAAAAAAAAAA', 'teacher', '', '', null)")
     cursor.execute("INSERT OR IGNORE INTO class (id, teacher_id, name) VALUES (1, 'admin', '---')")
 

@@ -40,7 +40,7 @@ function renderMyClasses() {
                     <p>${classs['class_name']}</p>
                     <img src='/static/teacher/my_classes/trashbin.png' onclick="removeClass(${classs['class_id']})" width=10>
                     <p>айди ${classs['class_id']}</p>
-                    <input type="text" id="form-${classs['class_id']}"
+                    <input type="text" id="form-${classs['class_id']}" placeholder="Логин со-учителя (Enter)"
                         onkeydown="if(event.key === 'Enter') { addCoTeacher(this.value, ${classs['class_id']}) }">`;
                     
             

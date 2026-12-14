@@ -81,7 +81,7 @@ function addClassCreation() {
 
     let elem = document.querySelector('.grade');
     elem.insertAdjacentHTML('afterbegin', `
-        <input class='class_name'>
+        <input class='class_name' placeholder='Название класса'>
         <button class='submit_class'>Выложить класс</button>`)
     document.querySelector('.submit_class').addEventListener('click', sendClass);
 }

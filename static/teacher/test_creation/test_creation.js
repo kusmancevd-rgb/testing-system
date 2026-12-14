@@ -21,18 +21,18 @@ function addQuestion() {
   oporni_element.insertAdjacentHTML("beforeend", `
     <div>
       <span class="number" id="number-${id}">${number_for_span}.</span>
-      <input class="question" id="question-${id}" value="${id}">
+      <input class="question" id="question-${id}" placeholder="Текст вопроса">
       <label for="addimage-${id}" id="label-${id}">Выберите файл</label>
       <input type="file" id="addimage-${id}" class="addimage" accept="image/*">
       <button class="delquestion" id="delquestion-${id}"><img src='/static/teacher/test_creation/trashbin.png'"></button>
-      <input class="max_score" id="max_score-${id}" value="1">
+      <input class="max_score" id="max_score-${id}" value="1" placeholder="Балл" title="Максимальный балл">
       <br>
       <input type="checkbox" id="check-${id}-1" class="answercheck">
-      <input class="answer" id="answer-${id}-1" value="${id}-1">
+      <input class="answer" id="answer-${id}-1" placeholder="Ответ">
       <button class="delanswer" id="delanswer-${id}-1"><img src="/static/teacher/test_creation/trashbin.png"></button>
       <br>
       <input type="checkbox" id="check-${id}-2" class="answercheck">
-      <input class="answer" id="answer-${id}-2" value="${id}-2">
+      <input class="answer" id="answer-${id}-2" placeholder="Ответ">
       <button class="delanswer" id="delanswer-${id}-2"><img src="/static/teacher/test_creation/trashbin.png"></button>
       <br>
       <button class="addanswer" id="addanswer-${id}">Добавить ответ</button>
@@ -60,7 +60,7 @@ function addAnswer(id) {
   
   addbutton.insertAdjacentHTML("beforebegin", `
     <input type="checkbox" id="check-${id}-${last_answer + 1}" class="answercheck">
-    <input class="answer" id="answer-${id}-${last_answer + 1}" value="${id}-${last_answer + 1}">
+    <input class="answer" id="answer-${id}-${last_answer + 1}" placeholder="Ответ">
     <button class="delanswer" id="delanswer-${id}-${last_answer + 1}"><img src="/static/teacher/test_creation/trashbin.png"></button>
     <br>`);
   obj[id].push(last_answer + 1);

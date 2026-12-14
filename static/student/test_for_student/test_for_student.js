@@ -1,5 +1,5 @@
 import { FilesetResolver, FaceLandmarker } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
-import { shuffle } from 'es-toolkit';
+import { shuffle } from "https://cdn.jsdelivr.net/npm/es-toolkit/+esm";
 
 
 let all_questions;
