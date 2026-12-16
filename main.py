@@ -1,12 +1,17 @@
 from flask import Flask, render_template, request, redirect, url_for, flash, jsonify, send_from_directory
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_login import LoginManager, UserMixin, login_user, login_required, current_user, logout_user
-from datetime import datetime
+
 from utils import *
 
+import os
+from dotenv import load_dotenv
+
+
+load_dotenv(os.path.join(os.path.dirname(__file__), '.env'))
 
 app = Flask(__name__)
-app.secret_key = 'ddsdsaddfsadddssdfssdcsddsdsassfdfsacfsfdsdsffsssdsfsdfssdssmmssdfdsvcbssgcdddgddddfoddsdccvc'
+app.secret_key = os.environ['SECRET_KEY']
 
 login_manager = LoginManager()
 login_manager.init_app(app)
@@ -87,7 +92,7 @@ def login_page():
         if not user:
             return jsonify({'type': 'IncorData', 'html': 'некорректный пользователь'})
 
-        if check_password_hash(current_user.password_hash, password):
+        if check_password_hash(user.password_hash, password):
             login_user(user, remember=True)
             if user.role == 'teacher':
                 return jsonify({'type': 'Redirect', 'url': url_for('teacher_page')})
@@ -170,21 +175,6 @@ def teacher_page():
         if req['type'] == 'get_my_tests':
             tests = get_param_of_test_created_by_username(current_user.username, 'name', 'description', 'date_of_creation', 'id')
             return jsonify(tests)
-
-        if req['type'] == 'send_class':
-            req = request.get_json()
-            class_name = req['name']
-
-            if not class_name:
-                return jsonify({'type': 'incorData', 'error_message': 'Заполните все поля'})
-            if class_already_exists_for_teacher(current_user.username, class_name):
-                return jsonify({'type': 'incorData', 'error_message': 'Такой класс уже существует'})
-
-            add_class_to_db(current_user.username, class_name)
-
-            class_id = get_id_of_class(current_user.username, class_name)
-
-            return jsonify({'type': 'success', 'class_id': class_id})
 
 
 @app.route('/teacher/create_test', methods=['GET', 'POST'])
@@ -295,11 +285,12 @@ def solution(solution_id):
                                test_name=test_name,
                                student_name=get_user(solution_info[2])[3] + " " + get_user(solution_info[2])[4],
                                test_id=solution_info[1],
-                               cheated_chance=solution_info[5],
-                               time=solution_info[4],
+                               cheated_chance=f'{round(solution_info[5] * 100)}%',
+                               time=f'{round(solution_info[4]) // 60}ч {round(solution_info[4]) % 60}мин' if round(solution_info[4]) >= 60 else f'{round(solution_info[4]) % 60}мин',
                                mark=calculate_mark_of_solution_by_id(solution_id),
                                submitted_time=solution_info[6],
-                               student_id=get_user(solution_info[2])[0]
+                               student_id=get_user(solution_info[2])[0],
+                               max_mark=calculate_max_ball(test_info[0])
         )
 
     if request.method == 'POST':
@@ -402,6 +393,21 @@ def my_classes():
         if req['type'] == 'load_classes_where_coteacher':
             return jsonify({'type': 'success',
                             'classes': load_classes_where_teacher_is_co_teacher(current_user.username)})
+
+        if req['type'] == 'send_class':
+            class_name = req['name']
+
+            if not class_name:
+                return jsonify({'type': 'incorData', 'error_message': 'Заполните все поля'})
+            if class_already_exists_for_teacher(current_user.username, class_name):
+                return jsonify({'type': 'incorData', 'error_message': 'Такой класс уже существует'})
+
+            add_class_to_db(current_user.username, class_name)
+
+            class_id = get_id_of_class(current_user.username, class_name)
+
+            return jsonify({'type': 'success', 'class_id': class_id})
+
 
 
 @app.route('/student', methods=['GET', 'POST'])

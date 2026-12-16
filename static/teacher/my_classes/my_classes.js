@@ -31,7 +31,7 @@ function renderMyClasses() {
     let result = '<p>Мои классы</p>';
 
     if (classes.length == 0) {
-        result = '<p>У вас пока нет созданный классов</p>';
+        result = '<p>У вас пока нет созданных классов</p>';
     }
     else {
 
@@ -40,7 +40,7 @@ function renderMyClasses() {
                     <p>${classs['class_name']}</p>
                     <img src='/static/teacher/my_classes/trashbin.png' onclick="removeClass(${classs['class_id']})" width=10>
                     <p>айди ${classs['class_id']}</p>
-                    <input type="text" id="form-${classs['class_id']}" placeholder="Логин со-учителя (Enter)"
+                    <input type="text" id="form-${classs['class_id']}" placeholder="Логин соучителя (Enter)"
                         onkeydown="if(event.key === 'Enter') { addCoTeacher(this.value, ${classs['class_id']}) }">`;
                     
             
@@ -69,7 +69,7 @@ function renderMyClasses() {
             table += '</table>';
 
             if (students.length == 0) {
-                table = '<p>В этом классек пока нет учеников</p>'
+                table = '<p>В этом классе пока нет учеников</p>'
             }
 
             s += table + '</div>';
@@ -177,7 +177,7 @@ async function addCoTeacher(teacher_id, class_id) {
     resp = await resp.json();
 
     if (resp['type'] == 'success') {
-        addMessage('Со-Учитель был добавлен успешно', class_id);
+        addMessage('Соучитель был добавлен успешно', class_id);
     } else {
         addMessage(resp['error_message'], class_id)
     }
@@ -253,7 +253,7 @@ function renderCoClasses() {
             table += '</table>';
 
             if (students.length == 0) {
-                table = '<p>В этом классек пока нет учеников</p>'
+                table = '<p>В этом классе пока нет учеников</p>'
             }
 
 
@@ -272,6 +272,8 @@ function changeToMy(event) {
         event.preventDefault();
     }
 
+    removeSuccessMessageIfExists();
+
     document.querySelector('.co_classes').innerHTML = '';
 
     renderMyClasses();
@@ -282,6 +284,8 @@ function changeToCo(event) {
     if (event) {
         event.preventDefault();
     }
+
+    removeSuccessMessageIfExists();
 
     document.querySelector('.my_classes').innerHTML = '';
 
@@ -297,8 +301,85 @@ async function init_data() {
 }
 
 
+function createClass() {
+    removeSuccessMessageIfExists();
+
+    let div_content = document.querySelector('.grade').innerHTML;
+    if (!div_content) {
+        addClassCreation();
+    }
+    if (div_content) {
+        removeClassCreation();
+    }
+}
+
+
+function addClassCreation() {
+    document.querySelector('.create_class').innerHTML = 'Отменить';
+
+
+    let elem = document.querySelector('.grade');
+    elem.insertAdjacentHTML('afterbegin', `
+        <input class='class_name' placeholder='Название класса'>
+        <button class='submit_class'>Выложить класс</button>`)
+    document.querySelector('.submit_class').addEventListener('click', sendClass);
+}
+
+
+function removeClassCreation() {
+    document.querySelector('.create_class').innerHTML = 'Создать класс';
+
+    document.querySelector('.grade').innerHTML = '';
+}
+
+
+async function sendClass() {
+    let class_name = document.querySelector('.class_name').value;
+
+    let resp = await fetch(window.location.href, {
+    method: "POST",
+    body: JSON.stringify({
+        'type': 'send_class',
+        'name': class_name}),
+    headers: {
+    'Content-Type': 'application/json'
+    },
+    }
+    );
+    resp = await resp.json();
+    if (resp['type'] == 'incorData') {
+        let error_msg = resp['error_message'];
+        let error_p = document.querySelector('.error_message');
+        if (error_p) {
+            error_p.remove();
+        }
+        document.querySelector('.grade').insertAdjacentHTML('beforeend', `
+            <p class='error_message'>${error_msg}</p>`
+        );
+    }
+    if (resp['type'] == 'success') {
+        document.querySelector('.grade').insertAdjacentHTML('beforebegin',
+            `<p class='success_message'>Класс с айди ${resp['class_id']} был успешно добавлен</p>`
+        )
+        await loadMyClasses();
+        changeToMy();
+
+        removeClassCreation();
+    }
+}
+
+
+function removeSuccessMessageIfExists() {
+    let msg = document.querySelector('.success_message')
+    if (msg) {
+        msg.remove();
+    }
+}
+
+
 init_data();
 
 
+document.querySelector('.create_class').addEventListener('click', createClass);
 document.querySelector('#my_classes').addEventListener('click', (event) => changeToMy(event))
 document.querySelector('#co_classes').addEventListener('click', (event) => changeToCo(event))

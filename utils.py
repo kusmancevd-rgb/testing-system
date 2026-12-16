@@ -28,14 +28,14 @@ def load_solutions(test_id):
 
         mark = calculate_mark(json.loads(solution[3]), test_id)
         cheated_chance = solution[5]
-        time = solution[4]
+        time_in_minutes = round(solution[4])
 
         result.append({
             'id': solution[0],
             'name': name,
             'score': f'{mark}/{mx_score}',
-            'cheated': cheated_chance,
-            'time': f'{time} минут',
+            'cheated': f'{round(cheated_chance * 100)}%',
+            'time': f'{time_in_minutes // 60}ч {time_in_minutes % 60}мин' if time_in_minutes >= 60 else f'{time_in_minutes % 60}мин',
             'grade': get_grade_name_by_id(student_data[5]),
             'submitted_time': solution[6],
             'grade_id': student_data[5],
@@ -81,7 +81,7 @@ def calculate_mark(solution, test_id):
 
         score += score_for_question * int(question['max_score'])
 
-    return score
+    return int(score)
 
 
 def calculate_corectness(all_answers, incorrect_answers, correct_answers, user_answers):
@@ -281,7 +281,7 @@ def load_test_percentage_of_completion_of_class(test_id, class_id=None):
 
     for question in keys_for_questions:
         for solution in solutions:
-            student_answer = json.loads(solution[3])[question]
+            student_answer = list(map(int, json.loads(solution[3])[question]))
 
             answers = all_questions[question]['answers']
             all_answers = []

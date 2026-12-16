@@ -272,6 +272,9 @@ def add_class_to_db(teacher_id, class_name):
     )
     rows = cur.fetchall()
     conn.commit()
+
+    conn.close()
+
     return rows[0][0]
 
 

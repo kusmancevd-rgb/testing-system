@@ -14,7 +14,7 @@
     <input class="familia_input" value="{{  current_user.familia }}" placeholder="Фамилия">
     <br>
     {% if current_user.role == 'student' %}
-        <input class="grade_input" value="{{ current_user.grade }}" placeholder="ID класса">
+        <input class="grade_input" value="{{ '' if current_user.grade == 1 else current_user.grade }}" placeholder="ID класса">
     {% endif %}
     <br>
     <button class="save_button">Сохранить</button>

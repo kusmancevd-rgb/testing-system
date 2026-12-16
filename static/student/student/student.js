@@ -19,7 +19,7 @@ async function handleInput(event) {
         }
 
         document.querySelector('.input_test').insertAdjacentHTML('afterend',
-            `<p class="error">Вы уше прошли этот тест!</p>`
+            `<p class="error">Вы уже прошли этот тест!</p>`
         );
     }
 

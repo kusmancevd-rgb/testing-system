@@ -33,7 +33,7 @@ function renderSolutions(solutions) {
     let result;
 
     if (solutions.length == 0) {
-        result = 'У этого теста пока нету решений';
+        result = 'У этого теста пока нет решений';
     } else {
         result = `<table class='table'>
                     <tr>
@@ -90,8 +90,8 @@ function insertGrades() {
     for (let solution of all_solutions) {
         let grade = solution['grade']
         let grade_id = solution['grade_id']
-        if (!added_grades.includes(grade)) {
-            added_grades.push(grade);
+        if (!added_grades.includes(grade_id)) {
+            added_grades.push(grade_id);
 
             let grade_id_insertion = '';
 

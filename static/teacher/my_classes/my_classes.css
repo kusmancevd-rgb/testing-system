@@ -11,7 +11,7 @@ body {
     font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
     background: linear-gradient(135deg, #eef2f7 0%, #dfe7f1 100%);
     margin: 0;
-    padding: 80px 20px 40px;
+    padding: 20px 20px 40px;
     min-height: 100vh;
     color: #2c3e50;
     font-size: 15px;
@@ -23,11 +23,11 @@ body {
 
 /* ---------- Имя пользователя (Правый верхний угол) ---------- */
 .name {
-    position: fixed;
-    top: 20px;
-    right: 20px;
+    align-self: flex-end;
+    margin: 0 0 16px 0;
     display: inline-block;
-    padding: 10px 20px;
+    max-width: 100%;
+    padding: 9px 18px;
     background: #ffffff;
     color: #4f92cf;
     font-weight: 600;
@@ -37,7 +37,9 @@ body {
     box-shadow: 0 4px 14px rgba(44, 62, 80, 0.08), 0 1px 3px rgba(44, 62, 80, 0.06);
     border: 1px solid #e6ecf3;
     transition: box-shadow 0.2s ease, color 0.2s ease, transform 0.1s ease;
-    z-index: 100;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .name:hover {
@@ -49,6 +51,141 @@ body {
 /* ---------- Скрываем лишние <br> ---------- */
 body > br {
     display: none;
+}
+
+/* ---------- Кнопка «Создать класс» ---------- */
+.create_class {
+    display: inline-block;
+    padding: 12px 32px;
+    margin: 0 0 16px 0;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(180deg, #58b98b 0%, #3f9d70 100%);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(63, 157, 112, 0.4);
+    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+}
+
+.create_class:hover {
+    background: linear-gradient(180deg, #4caf7d 0%, #369063 100%);
+    box-shadow: 0 5px 16px rgba(63, 157, 112, 0.5);
+}
+
+.create_class:active {
+    transform: translateY(1px) scale(0.99);
+    box-shadow: 0 1px 3px rgba(63, 157, 112, 0.4);
+}
+
+.create_class:focus-visible {
+    outline: 3px solid rgba(88, 185, 139, 0.4);
+    outline-offset: 2px;
+}
+
+/* ---------- Форма создания класса (внутри .grade) ---------- */
+.grade {
+    width: 100%;
+    max-width: 820px;
+    margin: 0 0 20px 0;
+    padding: 20px 24px;
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #e6ecf3;
+    box-shadow: 0 4px 14px rgba(44, 62, 80, 0.08),
+                0 1px 3px rgba(44, 62, 80, 0.06);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.grade:empty {
+    display: none;
+}
+
+.grade input.class_name {
+    flex: 1 1 240px;
+    min-width: 0;
+    padding: 11px 14px;
+    font-family: inherit;
+    font-size: 15px;
+    color: #2c3e50;
+    background: #f7f9fc;
+    border: 1.5px solid #dbe3ec;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.grade input.class_name:hover {
+    border-color: #b9c8d9;
+    background: #ffffff;
+}
+
+.grade input.class_name:focus {
+    border-color: #5b9bd5;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(91, 155, 213, 0.18);
+}
+
+.grade button.submit_class {
+    flex: 0 0 auto;
+    padding: 11px 24px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(180deg, #6aa9e0 0%, #4f92cf 100%);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(79, 146, 207, 0.35);
+    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+}
+
+.grade button.submit_class:hover {
+    background: linear-gradient(180deg, #5d9dd8 0%, #4285c2 100%);
+    box-shadow: 0 4px 12px rgba(79, 146, 207, 0.45);
+}
+
+.grade button.submit_class:active {
+    transform: translateY(1px) scale(0.99);
+    box-shadow: 0 1px 3px rgba(79, 146, 207, 0.4);
+}
+
+.grade button.submit_class:focus-visible {
+    outline: 3px solid rgba(91, 155, 213, 0.35);
+    outline-offset: 2px;
+}
+
+/* ---------- Сообщения при создании класса ---------- */
+.success_message {
+    width: 100%;
+    max-width: 820px;
+    margin: 0 0 16px 0;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    color: #1d6f42;
+    background: #e6f7eb;
+    border: 1px solid #b7e4c7;
+    border-radius: 8px;
+}
+
+.grade .error_message {
+    flex: 1 0 100%;
+    margin: 2px 0 0 0;
+    padding: 10px 16px;
+    font-size: 14px;
+    text-align: center;
+    color: #c0392b;
+    background: #fdecea;
+    border: 1px solid #f3c1bb;
+    border-radius: 8px;
 }
 
 /* ---------- Панель вкладок «Мои» / «Со» ---------- */
@@ -100,6 +237,7 @@ body:has(.co_classes:not(:empty)) #co_classes {
     gap: 16px;
     width: 100%;
     max-width: 820px;
+    min-width: 0;
 }
 
 .my_classes:empty,
@@ -155,6 +293,8 @@ body:has(.co_classes:not(:empty)) #co_classes {
     color: #2c3e50;
     margin: 0 0 4px 0;
     padding-right: 32px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 .classs > p:nth-of-type(2) {
@@ -253,6 +393,10 @@ body:has(.co_classes:not(:empty)) #co_classes {
     vertical-align: middle;
 }
 
+.classs td {
+    overflow-wrap: break-word;
+}
+
 .classs th {
     background: transparent;
     font-weight: 600;
@@ -299,14 +443,34 @@ body:has(.co_classes:not(:empty)) #co_classes {
 /* ---------- Адаптив для мобилок ---------- */
 @media (max-width: 640px) {
     body {
-        padding: 70px 16px 30px;
+        padding: 16px 16px 30px;
     }
 
     .name {
-        top: 15px;
-        right: 15px;
         font-size: 14px;
-        padding: 8px 16px;
+        padding: 8px 14px;
+        margin-bottom: 12px;
+    }
+
+    .create_class {
+        width: 100%;
+        max-width: 320px;
+        text-align: center;
+    }
+
+    .grade {
+        padding: 16px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .grade input.class_name {
+        flex: none;
+        width: 100%;
+    }
+
+    .grade button.submit_class {
+        width: 100%;
     }
 
     body > span {

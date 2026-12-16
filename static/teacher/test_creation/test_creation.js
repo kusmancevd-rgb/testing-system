@@ -21,18 +21,18 @@ function addQuestion() {
   oporni_element.insertAdjacentHTML("beforeend", `
     <div>
       <span class="number" id="number-${id}">${number_for_span}.</span>
-      <input class="question" id="question-${id}" placeholder="Текст вопроса">
+      <textarea class="question" id="question-${id}" rows="1" placeholder="Текст вопроса"></textarea>
       <label for="addimage-${id}" id="label-${id}">Выберите файл</label>
       <input type="file" id="addimage-${id}" class="addimage" accept="image/*">
-      <button class="delquestion" id="delquestion-${id}"><img src='/static/teacher/test_creation/trashbin.png'"></button>
+      <button class="delquestion" id="delquestion-${id}"><img src='/static/teacher/test_creation/trashbin.png'></button>
       <input class="max_score" id="max_score-${id}" value="1" placeholder="Балл" title="Максимальный балл">
       <br>
       <input type="checkbox" id="check-${id}-1" class="answercheck">
-      <input class="answer" id="answer-${id}-1" placeholder="Ответ">
+      <textarea class="answer" id="answer-${id}-1" rows="1" placeholder="Ответ"></textarea>
       <button class="delanswer" id="delanswer-${id}-1"><img src="/static/teacher/test_creation/trashbin.png"></button>
       <br>
       <input type="checkbox" id="check-${id}-2" class="answercheck">
-      <input class="answer" id="answer-${id}-2" placeholder="Ответ">
+      <textarea class="answer" id="answer-${id}-2" rows="1" placeholder="Ответ"></textarea>
       <button class="delanswer" id="delanswer-${id}-2"><img src="/static/teacher/test_creation/trashbin.png"></button>
       <br>
       <button class="addanswer" id="addanswer-${id}">Добавить ответ</button>
@@ -60,7 +60,7 @@ function addAnswer(id) {
   
   addbutton.insertAdjacentHTML("beforebegin", `
     <input type="checkbox" id="check-${id}-${last_answer + 1}" class="answercheck">
-    <input class="answer" id="answer-${id}-${last_answer + 1}" placeholder="Ответ">
+    <textarea class="answer" id="answer-${id}-${last_answer + 1}" rows="1" placeholder="Ответ"></textarea>
     <button class="delanswer" id="delanswer-${id}-${last_answer + 1}"><img src="/static/teacher/test_creation/trashbin.png"></button>
     <br>`);
   obj[id].push(last_answer + 1);
@@ -100,7 +100,7 @@ function deleteAnswer(id_question, id_answer) {
 function addImage(event, id) {
   let image = event.target.files[0];
   if (image !== undefined) {
-    let place_for_image = document.querySelector('#delquestion-' + id);
+    let place_for_image = document.querySelector('#max_score-' + id);
     let url = URL.createObjectURL(image);
     place_for_image.insertAdjacentHTML('afterend',
       `<br><img src="${url}" id="image-${id}" class="image">`
@@ -155,7 +155,7 @@ async function submitTest() {
 
   let time = document.querySelector('.time').value;
   if (!/^[1-9]\d*$/.test(time)) {
-    alert("Выставите корректное время");
+    alert("Выставьте корректное время");
     return;
   }
 

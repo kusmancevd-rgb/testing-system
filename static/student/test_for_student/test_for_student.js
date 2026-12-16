@@ -174,9 +174,10 @@ async function loadQuestions() {
         let answers = shuffle(Object.keys(question['answers']));
 
         for (let answer of answers) {
-            s += `<input type="checkbox" id='answer-${question_key.slice(9)}-${answer.slice(7)}'>`;
-            s += `<span class=answer>${question['answers'][answer]['answer']}</span>`;
-            s += "<br>";
+            let ansId = `answer-${question_key.slice(9)}-${answer.slice(7)}`
+            s += `<input type="checkbox" id="${ansId}">`;
+            s += `<label class="answer" for="${ansId}">${question['answers'][answer]['answer']}</label>`;
+            s += `<br>`
         }
 
         result += s;
@@ -209,7 +210,7 @@ function createAnswerList() {
             let id = `answer-${question_key.slice(9)}-${answer.slice(7)}`;
             let is_checked = document.querySelector('#' + id).checked;
             if (is_checked) {
-                student_answers.push(answer.slice(7));
+                student_answers.push(+answer.slice(7));
             }
         }
         solutions[question_key] = student_answers;

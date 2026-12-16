@@ -136,7 +136,7 @@ async function initPercentages() {
     await loadPercentageData();
 
     if (!Object.keys(all_percentages).length) {
-        document.querySelector('.percantage').innerHTML = "<p>У этого теста пока нету решений</p>"
+        document.querySelector('.percantage').innerHTML = "<p>У этого теста пока нет решений</p>"
     }
     else {
         onGradeChange(Object.keys(all_percentages)[0])
